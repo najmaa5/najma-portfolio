@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>culcom | najma awale</title>
+<meta name="description" content="CulCom: an end-to-end redesign of a language learning organization's website, built on research with 20 customers during a UX/UI design internship in Seoul. A product design case study by Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product-design.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+
+    <!-- HERO -->
+    <header class="cs-hero cite">
+      <div class="copy">
+        <span class="kicker">end-to-end product design · UX research · web redesign · international internship</span>
+        <h1>CulCom</h1>
+        <p class="tagline">Turning a language learning website into a reason <em>to come back.</em></p>
+        <p class="lead">Redesigning CulCom's digital experience to simplify onboarding, encourage continued engagement, and connect an international community through language learning.</p>
+        <a class="live" href="https://culcom-connect-spark.lovable.app/" target="_blank" rel="noopener">View the interactive prototype ↗</a>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">culcom-connect-spark.lovable.app</span></div><img src="images/culcom/home-new.webp" alt="Redesigned CulCom homepage with a placement quiz call to action and community photo"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">…/my-progress</span></div><img src="images/culcom/dashboard.webp" alt="CulCom member dashboard showing current level, attendance, and upcoming sessions"></figure>
+      </div>
+    </header>
+
+    <!-- META -->
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>UX/UI design intern (sole designer)</dd></div>
+      <div><dt>Timeline</dt><dd>8 weeks · Summer 2026</dd></div>
+      <div><dt>Company</dt><dd>CulCom · Seoul, South Korea</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Lovable, GitHub</dd></div>
+      <div><dt>Collaborators</dt><dd>Leadership, instructors, customers</dd></div>
+      <div><dt>Project type</dt><dd>Professional internship</dd></div>
+    </dl>
+    <div class="scope reveal"><span>user research</span><span>product strategy</span><span>information architecture</span><span>visual design</span><span>interaction design</span><span>prototyping</span></div>
+
+    <!-- DEMO -->
+    <section class="cs-sec reveal" id="demo">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Prototype demo</span>
+      <h2>See the redesign <em>in motion.</em></h2>
+      <p class="lead" style="margin-top:20px">A walkthrough of the interactive prototype: the homepage, branch discovery, the placement quiz, sign-up, and light and dark themes. Personal details in the form are blurred.</p>
+      <div class="vid"><video controls preload="metadata" playsinline poster="images/culcom/video-poster.webp"><source src="images/culcom/demo.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
+    </section>
+
+    <!-- 01 OVERVIEW -->
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> project overview</span>
+      <h2>More than a website <em>redesign.</em></h2>
+      <div class="two">
+        <div>
+          <p>A South Korean language learning organization that connects local and international communities through conversation, culture, and social events.</p>
+          <p>In an eight-week internship in Seoul, I independently redesigned the website to improve usability and get customers using it, not just the mobile app.</p>
+        </div>
+        <div>
+          <p>An assignment to modernize an outdated site became a chance to rethink the website's role across the whole customer journey.</p>
+          <p>Research with 20 customers revealed gaps in onboarding, placement, and ongoing learning. I turned them into a platform that supports customers before, during, and after registration.</p>
+        </div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>20</b><span>Customers researched</span><small>Across multiple CulCom branches</small></div>
+        <div class="stat"><b>8</b><span>Weeks of design</span><small>From discovery to final presentation</small></div>
+        <div class="stat"><b>1</b><span>Independent designer</span><small>Ownership of the entire process</small></div>
+        <div class="stat"><b>4</b><span>Language options</span><small>English, Korean, Chinese, Japanese</small></div>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>The <em>problem</em></h3><p><b>A site with no reason to revisit.</b> Promotional, cluttered, with an outdated form and nothing for members.</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>The <em>solution</em></h3><p><b>A digital companion to in-person learning.</b> I redesigned the site around discovery, guided onboarding, progress tracking, and community participation.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>The <em>outcome</em></h3><p><b>A vision leadership backed.</b> My interactive prototype with working authentication led the board to ask for access so developers could continue it.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 CONTEXT -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="context">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> context and business objectives</span>
+        <h2>A community-first organization with a <em>promotion-first website.</em></h2>
+        <div class="two">
+          <p>CulCom stands out through real-world conversation, social interaction, and cultural immersion.</p>
+          <p>None of that showed online. The site promoted CulCom but gave customers few reasons to return.</p>
+        </div>
+        <div class="princ" style="grid-template-columns:repeat(4,1fr)">
+          <div class="pr" style="background:var(--oat)"><h3>Customer <em>acquisition</em></h3><p>Help prospective customers understand CulCom's offerings and confidently begin.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Website <em>engagement</em></h3><p>Add functionality that encourages customers to interact with the site more often.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Customer <em>retention</em></h3><p>Support continued participation with personalized tools and community features.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>International <em>accessibility</em></h3><p>Create a more approachable experience across languages and cultures.</p></div>
+        </div>
+        <p class="note">Rather than treat these as separate challenges, I explored how one unified experience could support all four across the customer lifecycle.</p>
+      </section>
+    </div>
+
+    <!-- 03 EXISTING -->
+    <section class="cs-sec reveal" id="existing">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> evaluating the existing experience</span>
+      <h2>Understanding what <em>wasn't working.</em></h2>
+      <div class="two">
+        <p>I audited the old site's navigation, hierarchy, calls to action, registration, and visual consistency.</p>
+        <p>I also watched customers navigate it and note where they got confused. Together, these revealed five core issues.</p>
+      </div>
+      <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">original culcom website</span></div><img src="images/culcom/home-old.webp" alt="Original CulCom homepage with promotional banners, floating social buttons, a countdown message, and a dense navigation"></figure>
+      <p class="cap2">The original homepage, before the redesign.</p>
+      <div class="issues">
+        <div class="issue"><span class="n">1</span><h3>Competing visual <em>elements</em></h3><p>Banners, floating buttons, countdowns, and competing calls to action hid the next step.</p></div>
+        <div class="issue"><span class="n">2</span><h3>Unclear information <em>hierarchy</em></h3><p>Navigation destinations carried similar weight, with no distinction between prospective customers, existing members, and business information.</p></div>
+        <div class="issue"><span class="n">3</span><h3>Inconsistent visual <em>communication</em></h3><p>Mixed typography, promotional graphics, imagery, and color produced a fragmented experience with no cohesive direction.</p></div>
+        <div class="issue"><span class="n">4</span><h3>Accessibility and language <em>barriers</em></h3><p>Inconsistent language presentation and character-rendering errors in the registration form created extra barriers for an international audience.</p></div>
+        <div class="issue"><span class="n">5</span><h3>Limited post-registration <em>functionality</em></h3><p>The site supported discovery and promotion, with few tools that stayed useful once a customer had joined.</p></div>
+      </div>
+      <div class="dq">
+        <span class="k">the underlying problem</span>
+        <p>A purely aesthetic redesign wouldn't increase engagement. The website needed to become <em>more useful, not just more attractive.</em></p>
+      </div>
+    </section>
+
+    <!-- 04 RESEARCH -->
+    <section class="cs-sec reveal" id="research">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">04</span> discovery and user research</span>
+      <h2>Understanding the customer experience <em>beyond the screen.</em></h2>
+      <div class="two">
+        <p>I interviewed 20 customers across multiple CulCom branches, with varied backgrounds, goals, and familiarity.</p>
+        <p>I explored both digital and in-person learning, since CulCom is a physical service supported by digital tools.</p>
+      </div>
+      <div class="methods" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(24px,3vw,40px)">
+        <div class="mth" style="background:var(--pink)"><span class="n">01</span><h3>Individual interviews</h3><p>Motivations, expectations, frustrations, and experiences with language learning and registration.</p></div>
+        <div class="mth" style="background:var(--mint)"><span class="n">02</span><h3>Website walkthroughs</h3><p>Observing customers navigate the existing site and identify pain points in key interactions.</p></div>
+        <div class="mth" style="background:var(--pink-deep)"><span class="n">03</span><h3>Contextual conversations</h3><p>Informal conversations with customers in their natural learning environment.</p></div>
+        <div class="mth" style="background:var(--pink)"><span class="n">04</span><h3>Instructor consultation</h3><p>Reviewing the curriculum and talking with instructors about proficiency and progression.</p></div>
+      </div>
+      <h3 style="margin-top:clamp(40px,6vw,72px)">Research <em>objectives</em></h3>
+      <div class="dls" style="flex-direction:column;align-items:flex-start;gap:10px">
+        <span style="border-radius:20px">What prevents prospective customers from confidently navigating the site and beginning their learning journey?</span>
+        <span style="border-radius:20px">What challenges do customers face after joining that digital functionality could address?</span>
+        <span style="border-radius:20px">What would make the website valuable enough for existing customers to return regularly?</span>
+      </div>
+    </section>
+
+    <!-- 05 SYNTHESIS -->
+    <section class="cs-sec reveal" id="synthesis">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">05</span> research synthesis</span>
+      <h2>Four recurring frustrations shaped <em>the product.</em></h2>
+      <div class="insights">
+        <div class="ins" style="background:var(--pink)">
+          <div><span class="k">insight 01</span><h3>Customers struggled to identify their <em>language level.</em></h3></div>
+          <div>
+            <p>New customers were placed in intro sessions, then tried different levels until one fit, creating uncertainty from the start.</p>
+            <div class="opp"><b>Customer need:</b> a more confident starting point. <b>Response:</b> an instructor-informed placement quiz.</div>
+          </div>
+        </div>
+        <div class="ins" style="background:var(--mint)">
+          <div><span class="k">insight 02</span><h3>Registration created unnecessary <em>friction.</em></h3></div>
+          <div>
+            <p>Registration felt outdated, inconsistent, and unguided, especially for international users.</p>
+            <div class="opp"><b>Customer need:</b> a clear, accessible process. <b>Response:</b> a redesigned onboarding and registration flow.</div>
+          </div>
+        </div>
+        <div class="ins" style="background:var(--pink-deep)">
+          <div><span class="k">insight 03</span><h3>The website lost its relevance <em>after joining.</em></h3></div>
+          <div>
+            <p>Existing members had little reason to revisit a site that communicated promotions instead of supporting their ongoing learning.</p>
+            <div class="opp"><b>Customer need:</b> functionality that stays useful. <b>Response:</b> an authenticated member progress dashboard.</div>
+          </div>
+        </div>
+        <div class="ins" style="background:var(--pink)">
+          <div><span class="k">insight 04</span><h3>Conversation sessions lacked <em>variety.</em></h3></div>
+          <div>
+            <p>Customers were frustrated by repetitive topics and had few chances to influence what was discussed during sessions.</p>
+            <div class="opp"><b>Customer need:</b> ownership and variety. <b>Response:</b> community-driven topic voting.</div>
+          </div>
+        </div>
+      </div>
+      <div class="contrib" style="margin-top:clamp(32px,5vw,56px)">
+        <svg class="ico" aria-hidden="true"><use href="#burst"/></svg>
+        <div>
+          <h3>The insight that changed <em>my direction</em></h3>
+          <p>Customers needed support throughout their learning journey. Many frustrations happened outside the website entirely.</p>
+          <p style="margin-top:.9em">So I shifted from redesigning an informational site to designing a platform that supports the relationship between CulCom and its customers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DEFINE + STRATEGY -->
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="strategy">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">06</span> defining the problem and strategy</span>
+        <h2>Valuable at every stage of <em>the customer journey.</em></h2>
+        <div class="dq">
+          <span class="k">how might we</span>
+          <p>Make CulCom's website valuable at <em>every stage of the customer journey?</em></p>
+        </div>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Design <em>principles</em></h3>
+        <table class="mtable">
+          <thead><tr><th>Principle</th><th>Design intention</th></tr></thead>
+          <tbody>
+            <tr><td>Clarity over promotion</td><td>Prioritize meaningful information over competing promotional elements.</td></tr>
+            <tr><td>Guidance over guesswork</td><td>Help customers make informed decisions during discovery and onboarding.</td></tr>
+            <tr><td>Utility beyond registration</td><td>Create recurring value for existing members.</td></tr>
+            <tr><td>Inclusion by design</td><td>Consider linguistic diversity, readability, accessibility, and user preferences.</td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin-top:clamp(40px,6vw,72px)">Designing for the entire <em>customer lifecycle</em></h3>
+        <p class="lead" style="margin-top:12px">The original site focused on the start of the journey: attracting and registering customers. My strategy extended it across four stages.</p>
+        <div class="life">
+          <div style="background:var(--pink)"><span class="st">Stage 01</span><h3>Discover</h3><p class="q">Is CulCom right for me?</p><p>Homepage, learning approach, branch discovery</p></div>
+          <div style="background:var(--oat)"><span class="st">Stage 02</span><h3>Get started</h3><p class="q">Where should I begin?</p><p>Placement assessment, free trial, registration</p></div>
+          <div style="background:var(--pink-deep)"><span class="st">Stage 03</span><h3>Stay engaged</h3><p class="q">How am I progressing?</p><p>Member dashboard, attendance, upcoming sessions</p></div>
+          <div style="background:var(--oat)"><span class="st">Stage 04</span><h3>Participate</h3><p class="q">How can I shape my experience?</p><p>Conversation submissions and community voting</p></div>
+        </div>
+        <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+          <p>The website would no longer serve only as an entry point. It would become an ongoing companion to the learning experience.</p>
+          <p><b>Prioritizing in eight weeks.</b> As the sole designer, I tied every feature to the original problem. Quiz and registration lower barriers to entry, dashboard and voting add recurring value, and navigation, branches, and visuals support usability.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 07 IA + FLOWS -->
+    <section class="cs-sec reveal" id="ia">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">07</span> information architecture and user flows</span>
+      <h2>Organizing information around <em>what people want to do.</em></h2>
+      <div class="two">
+        <p>I restructured an information architecture that mixed organization info, promotions, and external links, starting from what customers want to accomplish.</p>
+        <p>Navigation now follows goals: understand CulCom, explore locations, begin learning, manage participation.</p>
+      </div>
+      <div class="cols2">
+        <div class="colx" style="background:var(--oat)"><span class="k">original primary navigation</span><h3>Eight destinations</h3><ul><li>Home</li><li>Find a Branch</li><li>Curriculum</li><li>Event</li><li>Blog</li><li>Employment</li><li>App</li><li>Franchise Inquiry</li></ul></div>
+        <div class="colx" style="background:var(--mint)"><span class="k">redesigned primary navigation</span><h3>Six destinations</h3><ul><li>Home</li><li>Curriculum</li><li>Branches</li><li>Topics</li><li>Careers</li><li>My Progress</li></ul>
+          <p style="margin-top:16px;font-weight:700;font-size:.85rem">Supporting global controls</p>
+          <div class="tk" style="margin-top:8px"><span>Language selection</span><span>Theme selection</span><span>Authentication</span></div>
+        </div>
+      </div>
+      <p class="note">The revised structure separates public information from personalized member functionality, with consistent access to language, appearance, and sign-in.</p>
+
+      <h3 style="margin-top:clamp(40px,6vw,72px)">Two journeys, <em>one platform</em></h3>
+      <p class="lead" style="margin-top:12px">The site needed to serve prospective customers who were still evaluating CulCom and existing members managing their learning.</p>
+      <p style="margin-top:20px;font-weight:700">Prospective customer journey</p>
+      <div class="flow" role="img" aria-label="Prospective journey: discover, explore a branch, book a free trial, placement assessment, registration, begin learning">
+        <span class="nd">Discover CulCom</span><span class="ar">→</span><span class="nd">Explore a branch</span><span class="ar">→</span><span class="nd">Book a free trial</span><span class="ar">→</span><span class="nd hi">Placement assessment</span><span class="ar">→</span><span class="nd">Register</span><span class="ar">→</span><span class="nd">Begin learning</span>
+      </div>
+      <p class="note">Placement now comes before registration, so customers start with a clearer idea of which level suits them.</p>
+      <p style="margin-top:20px;font-weight:700">Existing member journey</p>
+      <div class="flow" role="img" aria-label="Member journey: sign in, dashboard, then track progress, review attendance, or explore topics">
+        <span class="nd">Sign in</span><span class="ar">→</span><span class="nd">My Progress dashboard</span><span class="ar">→</span>
+        <span class="fork"><span class="nd hi">Track progress</span><span class="nd">Review attendance</span><span class="nd hi">Explore topics</span></span>
+      </div>
+    </section>
+
+    <!-- 08 VISUAL DIRECTION -->
+    <section class="cs-sec reveal" id="visual">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">08</span> visual direction and design system</span>
+      <h2>Translating the warmth of the community into <em>its digital identity.</em></h2>
+      <div class="two">
+        <p>CulCom is welcoming and social, and the site should feel the same. I kept the red palette, community photography, and mascot, with a more cohesive, contemporary direction.</p>
+        <p>The interface balances the energy of a social learning space with the clarity expected from a functional educational platform.</p>
+      </div>
+      <div class="sw">
+        <div style="background:#A12519;color:#FFFAEB">Primary red<small>#A12519</small></div>
+        <div style="background:#FAF7ED">Warm ivory<small>#FAF7ED</small></div>
+        <div style="background:#F6DFC8">Soft peach<small>#F6DFC8</small></div>
+        <div style="background:#261B15;color:#FAF7ED">Espresso<small>#261B15</small></div>
+      </div>
+      <p class="note">Palette sampled visually from the redesign.</p>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>A warmer <em>palette</em></h3><p>Warm neutral backgrounds and controlled use of signature red let important actions stand out without overwhelming the page.</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>Clearer <em>hierarchy</em></h3><p>Consistent distinctions between headings, supporting content, navigation, and controls make information easier to scan.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>Authentic <em>imagery</em></h3><p>Photographs of real learning environments communicate the social, experiential nature of the organization.</p></div>
+      </div>
+      <p class="cul-note" style="max-width:62ch">Reusable buttons, cards, inputs, navigation elements, and selection controls established consistency across the whole experience.</p>
+    </section>
+
+    <!-- 09 SOLUTION -->
+    <section class="cs-sec" id="solution">
+      <div class="reveal">
+        <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">09</span> the solution</span>
+        <h2>One platform, from first impressions to <em>everyday participation.</em></h2>
+        <p class="lead" style="margin-top:20px">Six core experiences, each answering a research opportunity, make the site both an acquisition tool and a member resource.</p>
+        <div class="steps6">
+          <div class="stp" style="background:var(--pink)"><span class="n">01</span><h3>Homepage</h3><p>Clearer discovery and brand communication.</p></div>
+          <div class="stp" style="background:var(--mint)"><span class="n">02</span><h3>Branch discovery</h3><p>Informed location selection.</p></div>
+          <div class="stp" style="background:var(--pink-deep)"><span class="n">03</span><h3>Placement assessment</h3><p>Guided language onboarding.</p></div>
+          <div class="stp" style="background:var(--pink-deep)"><span class="n">04</span><h3>Registration</h3><p>Reduced onboarding friction.</p></div>
+          <div class="stp" style="background:var(--pink)"><span class="n">05</span><h3>My Progress</h3><p>Personalized member engagement.</p></div>
+          <div class="stp" style="background:var(--mint)"><span class="n">06</span><h3>Conversation Topics</h3><p>Community-driven learning.</p></div>
+        </div>
+      </div>
+
+      <!-- deep dive 1 -->
+      <div class="feat reveal" style="background:var(--pink);display:block">
+        <span class="tag2">design 01 · discovery · homepage</span>
+        <h3 style="max-width:16em">Making the first impression <em>more meaningful.</em></h3>
+        <div class="two">
+          <div>
+            <p><b>The challenge.</b> Promotional messaging, countdowns, and competing calls to action made it unclear what CulCom offers or what to do next, a burden for international customers.</p>
+          </div>
+          <div>
+            <p><b>My approach.</b> Three questions drive the page: what is CulCom, why join, and how do I start? A clear hierarchy leads to two pathways in.</p>
+          </div>
+        </div>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">before</span><figure class="browser"><div class="bar2"><i></i><i></i><i></i></div><img src="images/culcom/home-old.webp" alt="Original homepage"></figure></div>
+          <div style="background:var(--mint)"><span class="k">after</span><figure class="browser"><div class="bar2"><i></i><i></i><i></i></div><img src="images/culcom/home-new.webp" alt="Redesigned homepage"></figure></div>
+        </div>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Designing for different levels of <em>readiness</em></h3>
+        <div class="two">
+          <p>Ready visitors get a primary placement quiz button. Curious ones get a secondary informational path.</p>
+          <div class="princ" style="grid-template-columns:1fr;margin-top:0">
+            <div class="pr" style="background:var(--oat)"><h3>High intent</h3><p><b>Take placement quiz.</b> Ready to find a level and start onboarding.</p></div>
+            <div class="pr" style="background:var(--oat)"><h3>Exploratory</h3><p><b>Learn more.</b> Needs more information before committing.</p></div>
+          </div>
+        </div>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Progressive disclosure through <em>interactive content</em></h3>
+        <p class="lead" style="margin-top:12px">Supporting info sits in tabs under the hero: organization, method, stories, activities, FAQs.</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><figure class="browser"><div class="bar2"><i></i><i></i><i></i></div><img src="images/culcom/tabs.webp" alt="Tabbed exploration section showing what CulCom is"></figure></div>
+          <div style="background:var(--oat)"><figure class="browser"><div class="bar2"><i></i><i></i><i></i></div><img src="images/culcom/tabs2.webp" alt="Tabbed exploration section showing weekly activities"></figure></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Original experience</th><th>Redesigned experience</th></tr></thead>
+          <tbody>
+            <tr><td>Competing promotional messages</td><td>Focused value proposition</td></tr>
+            <tr><td>Multiple visually dominant elements</td><td>Clear primary and secondary actions</td></tr>
+            <tr><td>Visually dense presentation</td><td>Structured content and intentional spacing</td></tr>
+            <tr><td>Limited guidance toward the next step</td><td>Distinct discovery and onboarding pathways</td></tr>
+            <tr><td>Inconsistent visual language</td><td>Cohesive brand identity</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- deep dive 2 -->
+      <div class="feat reveal" style="background:var(--mint);display:block">
+        <span class="tag2">design 02 · branch discovery</span>
+        <h3 style="max-width:16em">Helping customers find <em>where they belong.</em></h3>
+        <div class="two">
+          <p>Choosing a branch is about more than distance: commute, schedule, language environment, and social comfort all matter.</p>
+          <p>Customers explore a map and open branch profiles before booking a free trial, with details that would otherwise need extra searching.</p>
+        </div>
+        <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">…/branches</span></div><img src="images/culcom/branches.webp" alt="Branches page with a map of Seoul and pins for each CulCom location"></figure>
+        <p class="cap2">The branch directory: tap a pin to preview a branch.</p>
+        <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">…/branches/gangnam</span></div><img src="images/culcom/branch-profile.webp" alt="Branch profile with atmosphere, staff, student demographics, weekly schedule, getting-here details, and a free trial button"></figure>
+        <p class="cap2">A branch profile: atmosphere, staff, community, schedule, commute, and a free trial button. Staff and details are demonstration content.</p>
+        <div class="tk" style="margin-top:20px"><span>Overview</span><span>Meet the staff</span><span>Community demographics</span><span>Weekly schedule</span><span>Commuting info</span><span>Book a free trial</span></div>
+        <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+          <p><b>Social confidence.</b> Customers meet strangers in a language they're still learning. Seeing staff and community beforehand reduces that uncertainty.</p>
+          <p><b>Exploration to action.</b> Each profile ends in a free trial button that leads into placement and registration.</p>
+        </div>
+      </div>
+
+      <!-- deep dive 3 -->
+      <div class="feat reveal" style="background:var(--pink-deep);display:block">
+        <span class="tag2">design 03 · language placement · original product feature</span>
+        <h3 style="max-width:16em">Replacing trial and error with <em>an informed starting point.</em></h3>
+        <div class="two">
+          <p><b>The research insight.</b> New customers were placed by default, then tried levels until one fit, leaving them to find their own level.</p>
+          <p><b>The opportunity.</b> A web placement quiz gives prospective customers a recommended level before registering, based on CulCom's own framework.</p>
+        </div>
+        <div class="cols2">
+          <div class="colx" style="background:var(--oat)"><span class="k">existing experience</span><h3>Trial and error</h3><ul><li>Register and attend an introductory session</li><li>Try different difficulty levels</li><li>Eventually identify a suitable level</li></ul></div>
+          <div class="colx" style="background:var(--mint)"><span class="k">proposed experience</span><h3>Guided placement</h3><ul><li>Complete an online placement assessment</li><li>Receive an initial proficiency recommendation</li><li>Register with clearer expectations</li></ul></div>
+        </div>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Designing with <em>subject matter experts</em></h3>
+        <p class="lead" style="margin-top:12px">Placement is an educational assessment, so I consulted instructors and the curriculum. The quiz reflects CulCom's four proficiency categories and conversational approach.</p>
+        <div class="tk"><span>01 Beginner · foundational communication</span><span>02 Developing · emerging confidence</span><span>03 Intermediate · increasingly independent</span><span>04 Advanced · more complex conversation</span></div>
+        <p class="note">Category descriptions are illustrative, not a validated language assessment scale.</p>
+        <div class="pair three">
+          <div style="background:var(--oat)"><span class="k">1 · assessment question</span><img src="images/culcom/quiz-1.webp" alt="Placement quiz question 1 of 5 asking how you would introduce yourself"></div>
+          <div style="background:var(--oat)"><span class="k">2 · progress through the quiz</span><img src="images/culcom/quiz-2.webp" alt="Placement quiz question 4 of 5 with a progress bar at 60 percent"></div>
+          <div style="background:var(--oat)"><span class="k">3 · result and next steps</span><img src="images/culcom/quiz-result.webp" alt="Placement result recommending Level 01 with next steps including sign up"></div>
+        </div>
+        <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+          <p>A short, approachable question set shows a recommended level and leads straight to sign-up.</p>
+          <p><b>Why it matters.</b> Digital design can fix inefficiencies in a physical service. The result is a recommendation, not a guarantee, and doesn't replace instructors.</p>
+        </div>
+      </div>
+
+      <!-- deep dive 4 -->
+      <div class="feat reveal" style="background:var(--pink);display:block">
+        <span class="tag2">design 04 · registration</span>
+        <h3 style="max-width:16em">Making the first commitment <em>feel effortless.</em></h3>
+        <div class="two">
+          <p><b>The challenge.</b> Customers named the old form as friction: inconsistent formatting, dense controls, character errors, and no guidance.</p>
+          <p><b>My approach.</b> Clear hierarchy, grouped sections, and consistent patterns make registration a natural next step after discovery and placement.</p>
+        </div>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">before</span><img src="images/culcom/form-old.webp" alt="Original registration form with garbled characters, dense radio lists, and a plain layout" style="border-radius:12px;display:block;width:100%;height:auto"><p class="cap2">Inconsistent formatting, dense controls, and unreadable characters.</p></div>
+          <div style="background:var(--mint)"><span class="k">after</span><img src="images/culcom/form-new.webp" alt="Redesigned sign-up form with sections for contact, branch, languages, and availability" style="border-radius:12px;display:block;width:100%;height:auto"><p class="cap2">Structured sections, consistent fields, and clearer selection patterns.</p></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Design decision</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>Group related information</td><td>Helps customers understand the purpose of each section.</td></tr>
+            <tr><td>Introduce consistent input fields</td><td>Creates predictable interactions throughout the form.</td></tr>
+            <tr><td>Replace long location lists with a dropdown</td><td>Reduces visual density while keeping every branch available.</td></tr>
+            <tr><td>Use selectable chips for preferences</td><td>Makes language and availability easier to scan.</td></tr>
+            <tr><td>Clarify required information</td><td>Sets expectations before submission.</td></tr>
+            <tr><td>Add contextual instructions</td><td>Explains why information is requested and what happens next.</td></tr>
+          </tbody>
+        </table>
+        <p style="max-width:62ch;margin:20px 0 0">The goal: a form that's easier to understand and complete, at a critical point in the journey.</p>
+      </div>
+
+      <!-- deep dive 5 -->
+      <div class="feat reveal" style="background:var(--mint);display:block">
+        <span class="tag2">design 05 · personalized member experience</span>
+        <h3 style="max-width:16em">Giving customers <em>a reason to return.</em></h3>
+        <div class="two">
+          <p><b>The research insight.</b> After registering, customers had no reason to use the site, undermining engagement goals.</p>
+          <p><b>My approach.</b> A member area centered on progression, attendance, upcoming sessions, and community activity turns the site into part of a learning routine.</p>
+        </div>
+        <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">…/my-progress</span></div><img src="images/culcom/dashboard.webp" alt="My Progress dashboard with current level 01 of 16, 87 percent attendance in a four-week grid, upcoming sessions, and recommended activities"></figure>
+        <p class="cap2">The My Progress dashboard. All figures are demonstration data, not real customer attendance.</p>
+        <div class="princ">
+          <div class="pr" style="background:var(--oat)"><h3>Current <em>level</em></h3><p>A prominent indicator shows where a customer sits in the learning cycle.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Attendance <em>grid</em></h3><p>A calendar-inspired view gives a quick overview of recent participation without complex numbers.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Upcoming <em>sessions</em></h3><p>Relevant scheduling helps customers anticipate and plan what's next. Recommendations point to topic voting and the curriculum.</p></div>
+        </div>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Designing around the existing <em>curriculum</em></h3>
+        <p class="lead" style="margin-top:12px">The curriculum runs in four-week cycles of about four hours a week, built into a 16-level progression.</p>
+        <div class="lvl" role="img" aria-label="Sixteen levels across four weeks, four levels and about four hours per week">
+          <div><span class="wk">Week 1</span><div class="cells"><span>1</span><span>2</span><span>3</span><span>4</span></div><small>~4 hours</small></div>
+          <div><span class="wk">Week 2</span><div class="cells"><span>5</span><span>6</span><span>7</span><span>8</span></div><small>~4 hours</small></div>
+          <div><span class="wk">Week 3</span><div class="cells"><span>9</span><span>10</span><span>11</span><span>12</span></div><small>~4 hours</small></div>
+          <div><span class="wk">Week 4</span><div class="cells"><span>13</span><span>14</span><span>15</span><span>16</span></div><small>~4 hours</small></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat"><b>4</b><span>Weeks</span><small>Learning cycle</small></div>
+          <div class="stat"><b>16</b><span>Levels</span><small>Participation progression</small></div>
+          <div class="stat"><b>~16</b><span>Hours</span><small>Expected attendance</small></div>
+        </div>
+        <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+          <p>The placement quiz recommends a starting level, while the dashboard tracks progress, so attendance alone isn't presented as proof of improvement.</p>
+          <p><b>A foundation for personalization.</b> Working email authentication lets stakeholders feel the shift to a member space. Attendance and progression use demonstration data.</p>
+        </div>
+      </div>
+
+      <!-- deep dive 6 -->
+      <div class="feat reveal" style="background:var(--pink-deep);display:block">
+        <span class="tag2">design 06 · community participation</span>
+        <h3 style="max-width:16em">Giving learners a voice in <em>what they learn.</em></h3>
+        <div class="two">
+          <p><b>The research insight.</b> Sessions felt repetitive when similar topics recurred. Not a usability issue, but it hurt the core service.</p>
+          <p><b>My approach.</b> The site becomes a channel to session planners. Customers submit and upvote topics, and popular ones can inform sessions.</p>
+        </div>
+        <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">…/topics</span></div><img src="images/culcom/topics.webp" alt="Conversation Topics page with a submit field and upvotable topic suggestions"></figure>
+        <p class="cap2">Conversation Topics: submit an idea or vote on what others suggested. Topics and votes are sample content.</p>
+        <h3 style="margin-top:clamp(36px,5vw,64px)">A participatory <em>feedback loop</em></h3>
+        <div class="flow" role="img" aria-label="Loop: customers submit and vote, popular topics surface, instructors review, topics enter weekly sessions, customers discuss and suggest more">
+          <span class="nd hi">Customers submit and vote</span><span class="ar">→</span><span class="nd">Popular topics surface</span><span class="ar">→</span><span class="nd">Instructors review</span><span class="ar">→</span><span class="nd">Topics enter sessions</span><span class="ar">→</span><span class="nd">New ideas follow</span>
+        </div>
+        <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+          <p><b>Why upvotes?</b> A light action lets anyone take part, whether submitting ideas or backing others'. Instructors get a visible signal of community interest.</p>
+          <p>Voting informs planning, not decides it. Customers gain influence and variety, and CulCom gains a recurring digital action. It best shows how digital products can strengthen a physical community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 ACCESSIBILITY -->
+    <section class="cs-sec reveal" id="access">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">10</span> accessibility and internationalization</span>
+      <h2>Designing for a community that speaks <em>more than one language.</em></h2>
+      <p class="lead" style="margin-top:20px">Customers come from many countries and levels, so accessibility and internationalization shaped the redesign throughout.</p>
+      <div class="cols2" style="grid-template-columns:1fr 1fr">
+        <div class="colx" style="background:var(--pink)"><span class="k">multilingual navigation</span><h3>Four languages, <em>one tap.</em></h3><div class="tk" style="margin-top:0"><span>EN</span><span>中文</span><span>日本語</span><span>한국어</span></div><p style="margin-top:14px">A language selector in the main navigation lets customers choose a language without first navigating unfamiliar content.</p></div>
+        <div class="colx" style="background:var(--mint)"><span class="k">appearance preferences</span><h3>Light and <em>dark.</em></h3><p>Light and dark themes accommodate different preferences and browsing environments.</p><figure class="browser" style="margin-top:14px"><div class="bar2"><i></i><i></i><i></i></div><img src="images/culcom/dark.webp" alt="Redesigned homepage in dark theme"></figure></div>
+      </div>
+      <p style="max-width:62ch;margin:24px 0 0">I focused on heading hierarchy, readable type, contrast, labeled forms, and less clutter. Full compliance needs keyboard, screen reader, contrast, and multilingual testing.</p>
+    </section>
+
+    <!-- 11 PROTOTYPE + CONSTRAINTS -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="prototype">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">11</span> prototyping and constraints</span>
+        <h2>Bringing the vision beyond <em>static screens.</em></h2>
+        <div class="two">
+          <p>I used Figma for design and built an interactive browser prototype with AI-assisted tools, so stakeholders could experience the whole journey.</p>
+          <p>That let me demonstrate navigation, interactive content, onboarding flows, appearance preferences, and working authentication within the internship timeline.</p>
+        </div>
+        <h3 style="margin-top:clamp(32px,5vw,56px)">Balancing functionality with <em>feasibility</em></h3>
+        <table class="mtable">
+          <thead><tr><th>Feature</th><th>Implementation status</th></tr></thead>
+          <tbody>
+            <tr><td>Email-based authentication</td><td>Functional</td></tr>
+            <tr><td>Navigation and page interactions</td><td>Interactive prototype</td></tr>
+            <tr><td>Language placement assessment</td><td>Prototype</td></tr>
+            <tr><td>Branch profiles and schedules</td><td>Demonstration content</td></tr>
+            <tr><td>Registration</td><td>Prototype</td></tr>
+            <tr><td>Attendance and progress tracking</td><td>Demonstration data</td></tr>
+            <tr><td>Conversation submission and voting</td><td>Prototype</td></tr>
+            <tr><td>Production system integration</td><td>Future development</td></tr>
+          </tbody>
+        </table>
+        <p class="note">With eight weeks, I prioritized showing the intended experience over production readiness, and flagged what a real release would need.</p>
+        <h3 style="margin-top:clamp(40px,6vw,72px)">Working as the <em>sole designer</em></h3>
+        <div class="two">
+          <p>With no separate research, product, or design roles, I handled the business problem, research, direction, design, and stakeholder presentation.</p>
+          <p><b>Brief versus opportunity.</b> Scope grew from visuals to placement, progression, and participation. I built only what supported acquisition, onboarding, or engagement.</p>
+        </div>
+        <div class="two">
+          <p><b>Ambition versus limits.</b> Attendance and curriculum features need company data, so I used demonstration data and real authentication where feasible, without overstating readiness.</p>
+          <p>The experience strengthened my ability to work through ambiguity, set priorities independently, and balance customer needs with organizational and technical realities.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 12 OUTCOME + METRICS -->
+    <section class="cs-sec reveal" id="outcome">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">12</span> outcome and measuring success</span>
+      <h2>Taking the vision from concept to <em>company leadership.</em></h2>
+      <div class="two">
+        <p>I presented the redesign to the board, connecting research, features, and goals. I walked through discovering CulCom, exploring branches, taking the quiz, and registering, then the dashboard and voting for engagement.</p>
+        <p>Board members explored the prototype themselves, responded positively, and asked for access so developers could continue the work.</p>
+      </div>
+      <div class="steps6" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stp" style="background:var(--pink);min-height:150px"><span class="n">1</span><h3 style="font-size:1.25rem">Research with 20 customers</h3></div>
+        <div class="stp" style="background:var(--mint);min-height:150px"><span class="n">2</span><h3 style="font-size:1.25rem">End-to-end redesign</h3></div>
+        <div class="stp" style="background:var(--pink-deep);min-height:150px"><span class="n">3</span><h3 style="font-size:1.25rem">Board presentation</h3></div>
+        <div class="stp" style="background:var(--pink);min-height:150px"><span class="n">4</span><h3 style="font-size:1.25rem">Positive reception</h3></div>
+        <div class="stp" style="background:var(--mint);min-height:150px"><span class="n">5</span><h3 style="font-size:1.25rem">Prototype handoff request</h3></div>
+      </div>
+      <div class="contrib" style="margin-top:clamp(32px,5vw,56px)">
+        <svg class="ico" aria-hidden="true"><use href="#burst"/></svg>
+        <div><h3>Delivering value <em>beyond the assignment</em></h3><p>Beyond a visual refresh, the result is a research-informed strategy for acquisition, onboarding, and engagement. The prototype request was a tangible result. Post-launch metrics aren't available since deployment is unconfirmed.</p></div>
+      </div>
+
+      <h3 style="margin-top:clamp(48px,7vw,88px)">How I would evaluate <em>the redesign</em></h3>
+      <p class="lead" style="margin-top:12px">Since the internship ended at prototype stage, here is how I'd measure success: meaningful tasks and recurring value, not just traffic.</p>
+      <table class="mtable">
+        <thead><tr><th>Product objective</th><th>Proposed metric</th><th>What it would reveal</th></tr></thead>
+        <tbody>
+          <tr><td>Improve discovery</td><td>Branch exploration and free trial click-through</td><td>Whether visitors find relevant next steps</td></tr>
+          <tr><td>Simplify onboarding</td><td>Registration completion and abandonment</td><td>Whether the new flow reduces friction</td></tr>
+          <tr><td>Improve placement</td><td>Placement adjustments after initial sessions</td><td>Whether the quiz gives useful recommendations</td></tr>
+          <tr><td>Increase engagement</td><td>Weekly active members and returning visitors</td><td>Whether members find recurring value</td></tr>
+          <tr><td>Support participation</td><td>Dashboard usage and attendance trends</td><td>Whether progress tracking relates to engagement</td></tr>
+          <tr><td>Encourage community</td><td>Topic submissions, votes, instructor adoption</td><td>Whether customers contribute to planning</td></tr>
+          <tr><td>Improve international usability</td><td>Task completion across languages</td><td>Whether multilingual users can navigate it</td></tr>
+        </tbody>
+      </table>
+      <div class="dq" style="margin-top:clamp(28px,4vw,44px)">
+        <span class="k">proposed north star metric</span>
+        <p><b>Weekly engaged members:</b> registered members who complete at least one meaningful action a week, like checking progress or voting.</p>
+      </div>
+      <div class="cta-panel">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg> Interactive prototype</span>
+        <h3>Explore <em>CulCom.</em></h3>
+        <p>Built in Figma and Lovable during my internship in Seoul.</p>
+        <a class="live" href="https://culcom-connect-spark.lovable.app/" target="_blank" rel="noopener">Open the prototype ↗</a>
+      </div>
+    </section>
+
+    <!-- 13 REFLECTION -->
+    <section class="cs-sec reveal" id="reflection">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">13</span> reflection</span>
+      <h2>Learning to think <em>beyond the interface.</em></h2>
+      <div class="refl">
+        <div><h3>Designing the system around the screen</h3><p>I expected to redesign a website, but the best opportunities sat outside it. Placement came from onboarding uncertainty, voting from session frustration, and the dashboard from an engagement gap. Good design means understanding the systems around an interface.</p></div>
+        <div><h3>Taking ownership in ambiguity</h3><p>Working independently meant moving between research, strategy, design, feasibility, and stakeholder communication as one cohesive experience.</p></div>
+        <div><h3>Connecting customer needs with business value</h3><p>CulCom wanted engagement and customers wanted guidance and influence. Finding where those overlap led to features that serve both.</p></div>
+        <div><h3>Communicating design as a business decision</h3><p>A polished interface is only part of a presentation. Explaining the problem, why it matters, and how it serves goals matters just as much.</p></div>
+      </div>
+      <div class="diff">
+        <h3>Where I would take it <em>next</em></h3>
+        <ol>
+          <li><b>Comparative usability testing.</b> Compare the original and redesign on task completion, navigation errors, ease of use, and registration confidence.</li>
+          <li><b>Validate the placement assessment.</b> Compare quiz recommendations with instructor evaluations and customers' first-session experiences to improve accuracy.</li>
+          <li><b>Integrate existing systems.</b> Work with developers to connect authentication, attendance, schedules, curriculum progression, and member information.</li>
+          <li><b>Establish a curriculum feedback process.</b> Develop guidelines with instructors for reviewing, moderating, and using community-submitted topics.</li>
+          <li><b>Expand accessibility validation.</b> Test keyboard navigation, screen readers, contrast, responsive layouts, and multilingual usability with representative customers.</li>
+          <li><b>Measure long-term performance.</b> Set engagement and conversion baselines to see whether the site supports acquisition, participation, and recurring value.</li>
+        </ol>
+      </div>
+      <p style="max-width:62ch;margin:28px 0 0">The goal: a site that doesn't just communicate CulCom's mission but contributes to it.</p>
+    </section>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="product-design.html">Back to Product Design</a>
+        <a class="btn primary" href="project-2.html">Next: Cite Me</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>

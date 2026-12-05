@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>irs information architecture | najma awale</title>
+<meta name="description" content="An information architecture strategy for the IRS website: audit, recommendations, sitemaps, wireframes, and content models for two underserved user groups. A team case study by Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product-design.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+
+    <!-- HERO -->
+    <header class="cs-hero cite">
+      <div class="copy">
+        <span class="kicker">information architecture · strategy · government website</span>
+        <h1>IRS</h1>
+        <p class="tagline">Reorganizing a government website around how people <em>think about taxes.</em></p>
+        <p class="lead">An information architecture strategy for irs.gov: a site audit, recommendations across five IA systems, new sitemaps, wireframes, and content models for two underserved user groups.</p>
+        <a class="live" href="https://www.irs.gov/" target="_blank" rel="noopener">Visit the current irs.gov ↗</a>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">irs.gov · current</span></div><img src="images/irs/home-old.webp" alt="The current IRS homepage with a hero banner and a How can we help you section"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">proposed homepage</span></div><img src="images/irs/wire-home.webp" alt="Proposed IRS homepage wireframe with Quick Access buttons, important tax dates, and a search bar"></figure>
+      </div>
+    </header>
+
+    <!-- META -->
+    <dl class="meta reveal">
+      <div><dt>My role</dt><dd>Information architecture strategist</dd></div>
+      <div><dt>Course</dt><dd>INFO 331 · Group 7</dd></div>
+      <div><dt>Team</dt><dd>Najma Awale, Abdelrahman Idris Ali, Mohamed Mohamed, Ase Shaneea</dd></div>
+      <div><dt>Client</dt><dd>IRS (irs.gov)</dd></div>
+      <div><dt>Deliverable</dt><dd>IA strategy document</dd></div>
+      <div><dt>Focus</dt><dd>Non-native speakers, first-time filers</dd></div>
+    </dl>
+    <div class="scope reveal"><span>content audit</span><span>heuristic evaluation</span><span>organization system</span><span>labeling system</span><span>navigation system</span><span>search system</span><span>controlled vocabulary</span><span>sitemaps</span><span>wireframes</span><span>content models</span></div>
+
+    <!-- 01 CLIENT -->
+    <section class="cs-sec reveal" id="client">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> client overview</span>
+      <h2>A mission of fairness, facing a challenge of <em>access.</em></h2>
+      <p style="max-width:64ch;margin:16px 0 0">The IRS is the Treasury bureau that enforces U.S. tax law, with about 85,000 people in 300 offices across four divisions. Its mission is service with “integrity and fairness to all,” but digital access challenges that fairness for non-native English speakers and people with limited tech skills.</p>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>85k</b><span>Employees</span><small>Approximately</small></div>
+        <div class="stat"><b>300</b><span>Offices</span><small>Nationwide</small></div>
+        <div class="stat"><b>4</b><span>Primary divisions</span><small>Each serving a taxpayer group</small></div>
+        <div class="stat"><b>6</b><span>Languages online</span><small>Besides English</small></div>
+      </div>
+      
+      <div class="dq">
+        <span class="k">our focus</span>
+        <p>The IRS serves people through many channels. We focused on the website, which has the most potential to close the accessibility gap.</p>
+      </div>
+    </section>
+
+    <!-- 02 ENVIRONMENT -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="environment">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> overview of the information environment</span>
+        <h2>What the site contains, and how it's <em>organized today.</em></h2>
+        <h3 style="margin-top:clamp(24px,3vw,36px)">Typical <em>content</em></h3>
+        <p style="max-width:64ch;margin:16px 0 0">The homepage centers on common tasks: a top bar (File, Pay, Refunds, Credits &amp; Deductions, Forms &amp; Instructions), a “How can we help you?” section, and dropdowns that group resources by audience.</p>
+        <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">irs.gov</span></div><img src="images/irs/home-old.webp" alt="Current IRS homepage"></figure>
+        
+        
+        
+
+        <h3 style="margin-top:clamp(40px,6vw,72px)">Current approach <em>to IA</em></h3>
+        <p class="lead" style="margin-top:12px">The IA is task-based and hierarchical, organized by task or form number, with parallel entry points through dropdowns and “How Can We Help You?”</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">the “file” mega menu</span><img src="images/irs/file-menu.webp" alt="File dropdown listing Information for groups and Filing for Individuals links" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+          <div style="background:var(--oat)"><span class="k">popular forms and instructions</span><img src="images/irs/popular-forms.webp" alt="Popular Forms and Instructions list with Form 1040, Form 1040 Instructions, Form W-9, and Form 4506-T" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+        </div>
+        <p style="max-width:64ch;margin:16px 0 0"><b>Cluttered and redundant.</b> Jam-packed with links and labels, and several routes reach the same page (Loranger, 2022). <b>Hard to scan.</b> Lists barely vary in size or color, though users scan rather than read (Nielsen, 1997), and better grouping can cut task time by up to 40% (Baymard, 2023). <b>Broad but shallow.</b> Audiences get uneven treatment, and nothing adapts to context or tax status.</p>
+        
+      </section>
+    </div>
+
+    <!-- 03 USERS -->
+    <section class="cs-sec reveal" id="users">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> typical users and supported tasks</span>
+      <h2>A uniquely diverse user base, and <em>two groups we focused on.</em></h2>
+      <p class="lead" style="margin-top:20px">Filing is mandatory, so users span every background. We focused on two underserved groups. The site covers payments, filing, refunds, and tax records.</p>
+      <div class="cols2" style="grid-template-columns:1fr 1fr">
+        <div class="colx" style="background:var(--pink)"><span class="k">primary group</span><h3>Non-native English speaking <em>immigrants</em></h3>
+          <p>Over 25 million U.S. residents (9%) have Limited English Proficiency (LEP). The IRS offers 6 non-English languages but lacks 10 common ones.</p>
+          <p style="margin-top:.8em">They start weeks early, lean on family and Google Translate, and often quit to seek in-person help.</p></div>
+        <div class="colx" style="background:var(--mint)"><span class="k">second group</span><h3>First-time <em>tax filers</em></h3>
+          <p>About 4–5 million a year, mostly ages 16–25. Digitally fluent but new to taxes: 62% don't know where to get a W-2.</p>
+          <p style="margin-top:.8em">They expect streamlined apps, lean on social media advice, quit when overwhelmed, and often pay for software they could skip.</p></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>25M+</b><span>LEP individuals</span><small>9% of the U.S. population</small></div>
+        <div class="stat"><b>10</b><span>Common languages missing</span><small>From the IRS language options</small></div>
+        <div class="stat"><b>62%</b><span>Unsure where to get a W-2</span><small>First-time filers</small></div>
+        <div class="stat"><b>79%</b><span>Get tax advice on social media</span><small>Millennials and Gen Z</small></div>
+      </div>
+      <div class="contrib" style="margin-top:clamp(28px,4vw,48px)">
+        <svg class="ico" aria-hidden="true"><use href="#burst"/></svg>
+        <div><h3>What both groups <em>share</em></h3><p>Both face information overload, quit when overwhelmed, and fear penalties. Better IA, plain language, and guided workflows help both, and everyone else. See the appendix personas.</p></div>
+      </div>
+      
+    </section>
+
+    <!-- 04 COMPETITORS -->
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="competitors">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">04</span> competitors and benchmarks</span>
+        <h2>Learning from agencies that explain, <em>not just list.</em></h2>
+        <p style="max-width:64ch;margin:16px 0 0">With no direct alternatives, we benchmarked tax agencies like the UK's HMRC and TurboTax. They use plain language, question-based labels, conversational steps, and progressive disclosure.</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">hmrc (uk)</span><img src="images/irs/govuk.webp" alt="HM Revenue and Customs page on GOV.UK with plainly worded links" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+          <div style="background:var(--oat)"><span class="k">turbotax faq</span><img src="images/irs/turbotax.webp" alt="TurboTax frequently asked questions with Do It Yourself, Live Assisted, and Live Full Service tabs and expandable questions" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+        </div>
+        <p style="max-width:62ch;margin:20px 0 0">TurboTax groups a simple FAQ by common needs. The IRS has no FAQ and no suggested tasks.</p>
+      </section>
+    </div>
+
+    <!-- 05 WEAKNESSES -->
+    <section class="cs-sec reveal" id="weaknesses">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#star5"/></svg><span class="n">05</span> weaknesses of the current approach</span>
+      <h2>Where the information architecture <em>gets in the way.</em></h2>
+      <div class="issues">
+        <div class="issue"><span class="n">1</span><h3>A narrow choice of <em>languages</em></h3><p>Only six languages are offered. Speakers of ten other common ones rely on machine translation or English.</p></div>
+        <div class="issue"><span class="n">2</span><h3>Jargon and <em>complex navigation</em></h3><p>Navigation follows form numbers and categories, with jargon like “schedule,” “extension,” and “abatement” that alienates non-experts.</p></div>
+        <div class="issue"><span class="n">3</span><h3>Drawn-out <em>processes</em></h3><p>Key information takes many pages to reach, and deadlines or alerts aren't visible at first glance.</p></div>
+        <div class="issue"><span class="n">4</span><h3>A search bar that <em>doesn't help</em></h3><p>Search lacks suggestions and spelling correction, ranks results poorly, and offers unclear filters and no guidance.</p></div>
+        <div class="issue"><span class="n">5</span><h3>Forms and news that are <em>hard to find</em></h3><p>Forms are scattered without context, users aren't split early, and alerts are hidden.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 RECOMMENDATIONS -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="recommendations">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#burst"/></svg><span class="n">06</span> recommendations for improvements</span>
+        <h2>One comprehensive, hierarchical, <em>visually clear homepage.</em></h2>
+        <p class="lead" style="margin-top:20px">Higher contrast, less text, and category boxes replace cluttered small text.</p>
+        <div class="princ" style="grid-template-columns:repeat(2,1fr)">
+          <div class="pr" style="background:var(--oat)"><span class="n">1</span><h3>Clearer use of <em>icons and color</em></h3><p>Bold key dates up top, the IRS phone number in bold, and alerts in red.</p></div>
+          <div class="pr" style="background:var(--oat)"><span class="n">2</span><h3>One comprehensive <em>landing page</em></h3><p>One condensed page with every main component, instead of dropdowns leading to pages of links.</p></div>
+          <div class="pr" style="background:var(--oat)"><span class="n">3</span><h3>A more intuitive <em>search bar</em></h3><p>Predictive search that auto-completes, which the current search can't do.</p></div>
+          <div class="pr" style="background:var(--oat)"><span class="n">4</span><h3>An embedded <em>AI assistant</em></h3><p>A chat assistant on every page, drawing on IRS content, that can converse in the user's language with expanded language options.</p></div>
+        </div>
+
+        <!-- organization -->
+        <h3 style="margin-top:clamp(40px,6vw,72px)">Organization <em>system</em></h3>
+        <p style="max-width:64ch;margin:16px 0 0">A quick access box (refund status, find a form, make a payment, transcript) and a highlighted key-dates box let people act without digging.</p>
+
+        <!-- labeling -->
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Labeling <em>system</em></h3>
+        <div class="cols2">
+          <div class="colx" style="background:var(--oat)"><span class="k">before: technical</span><h3>Get Transcript</h3><p>Internal IRS terminology.</p></div>
+          <div class="colx" style="background:var(--mint)"><span class="k">after: plain language</span><h3>View My Past Tax Returns</h3><p>Everyday words users recognize.</p></div>
+        </div>
+        <p style="max-width:62ch;margin:20px 0 0">Labels paired with icons, like a dollar sign for payments, make the site more scannable for users with limited reading skills.</p>
+
+        <!-- navigation -->
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Navigation <em>system</em></h3>
+        <p style="max-width:64ch;margin:16px 0 0">Many links under one section lead to the same page. We organized navigation around user mental models, with Quick Actions and an “I Need To” prompt under “File” replacing layered pages (Whitenton, 2013; Zheng, 2015).</p>
+
+        <!-- search -->
+        <h3 style="margin-top:clamp(36px,5vw,64px)">Search <em>system</em></h3>
+        <p class="lead" style="margin-top:12px">Search gives no suggestions for incomplete queries. We recommend autocomplete, typo correction, and filters by form type or topic.</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">quick access and autocomplete</span><img src="images/irs/autocomplete.webp" alt="Quick Access buttons above a search field with autocomplete suggestions for the typed word Retur" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+          <div style="background:var(--oat)"><span class="k">embedded IRS assistant</span><img src="images/irs/chatbot.webp" alt="IRS Assistant chat window greeting the user and offering to help find IRS information" style="border-radius:12px;display:block;width:100%;height:auto;max-width:360px;margin-inline:auto"></div>
+        </div>
+        <p class="note">An embedded chatbot at the bottom of each page lets users find content conversationally.</p>
+      </section>
+    </div>
+
+    <!-- 07 CONTROLLED VOCAB -->
+    <section class="cs-sec reveal" id="vocabulary">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">07</span> controlled vocabulary</span>
+      <h2>One term for each key concept, <em>many synonyms behind it.</em></h2>
+      <p style="max-width:64ch;margin:16px 0 0">The same task goes by many names (“File,” “E-file,” “Submit Return”), so users may miss that “Where's My Refund” and “Check Your Refund Status” are one function.</p>
+      <p class="lead" style="margin-top:24px">One standard term per concept, with synonyms handled by search:</p>
+      <div class="dls">
+        <span>File Your Tax Return</span><span>Check Refund Status</span><span>Make a Payment</span><span>Find Forms &amp; Instructions</span><span>Get a Tax Transcript</span><span>Request an Extension</span><span>Explore Free Filing Options</span><span>Find Help &amp; FAQs</span>
+      </div>
+      <h3 style="margin-top:clamp(36px,5vw,64px)">Synonyms stay in <em>the search index</em></h3>
+      <table class="mtable">
+        <thead><tr><th>Visible primary term</th><th>Registered synonyms (search and metadata only)</th></tr></thead>
+        <tbody>
+          <tr><td>File Your Tax Return</td><td>E-file, Submit Return</td></tr>
+          <tr><td>Check Your Refund Status</td><td>where's my refund, refund status, return status</td></tr>
+          <tr><td>Make a Payment</td><td>Pay Taxes</td></tr>
+          <tr><td>Get a Tax Transcript</td><td>View Transcript, Get Transcript, Tax Records</td></tr>
+        </tbody>
+      </table>
+      <p style="max-width:62ch;margin:20px 0 0">Synonyms live in hover text and search metadata, so fewer options show and screen readers and translators stay consistent.</p>
+    </section>
+
+    <!-- 08 SITEMAPS -->
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="sitemaps">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">08</span> sitemaps</span>
+        <h2>From the IRS's structure to <em>the user's mental model.</em></h2>
+        <p style="max-width:64ch;margin:16px 0 0">Each current mega menu holds too much, with overlapping paths. The new sitemap limits primary navigation, keeps parent links action-based, and surfaces popular tasks as Quick Actions.</p>
+        
+
+        <!-- CURRENT -->
+        <div class="smap cur" role="group" aria-label="Current IRS sitemap">
+          <div class="sm-t"><h3>Current IRS <em>sitemap</em></h3><span class="badge">Before</span></div>
+          <span class="root">Home Page</span>
+          <div class="cols">
+            <div class="col"><div class="top">File</div>
+              <div class="grp"><h4>Information For</h4><ul><li>Individuals</li><li>Business and self-employed</li><li>Charities and nonprofits</li><li>International filers</li><li>Retirement</li><li>Governments and tax-exempt bonds</li><li>Indian Tribal Governments</li></ul></div>
+              <div class="grp"><h4>Filing for Individuals</h4><ul><li>How to file</li><li>When to file</li><li>Where to file</li><li>Update your information</li></ul></div>
+              <div class="grp"><h4>Popular</h4><ul><li>Tax record (transcript)</li><li>Apply for an Employer ID Number (EIN)</li><li>Amend return</li><li>Identity Protection PIN (IP PIN)</li><li>File your taxes for free</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Pay</div>
+              <div class="grp"><h4>Pay By</h4><ul><li>Bank Account (Direct Pay)</li><li>Payment Plan (Installment Agreement)</li><li>Electronic Federal Tax Payment System (EFTPS)</li></ul></div>
+              <div class="grp"><h4>Popular</h4><ul><li>Your Online Account</li><li>Tax Withholding Estimator</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Refunds</div>
+              <div class="grp"><ul><li>Where's My Refund?</li><li>Direct Deposit</li><li>Refund Status</li><li>Refund Timing</li><li>Amended Return Status</li><li>Refund Inquiries</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Credit &amp; Deductions</div>
+              <div class="grp"><ul><li>Contact Information</li><li>Let Us Help You</li><li>IRS2Go Mobile App</li><li>Taxpayer Assistance Center Locator</li><li>Tools</li><li>Accessibility Guide</li><li>Available Languages</li><li>Frequently Asked Questions</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Forms &amp; Instructions</div>
+              <div class="grp"><ul><li>Form Search</li><li>Instructions</li><li>Popular Forms</li><li>Most Viewed</li><li>Form Categories by Topic</li><li>Prior Year Forms</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPOSED -->
+        <div class="smap" role="group" aria-label="Proposed IRS sitemap">
+          <div class="sm-t"><h3>Proposed IRS <em>sitemap</em></h3><span class="badge">After</span></div>
+          <div class="qa"><div class="hd">Quick Actions</div><ul><li>Check Refund Status</li><li>Find a Form</li><li>Make a Payment</li><li>Get Tax Transcript</li></ul></div>
+          <div class="conn"></div>
+          <span class="root">Home Page</span>
+          <div class="cols">
+            <div class="col"><div class="top">File</div>
+              <div class="grp"><h4>I Need to</h4><ul><li>Start My Tax Return</li><li>File My Business Taxes</li><li>Amend a Previous Return</li><li>Get Help Filing</li></ul></div>
+              <div class="grp"><h4>Special Situations</h4><ul><li>First Time Filing</li><li>Military/Overseas</li><li>Non-Profit Organizations</li><li>Extensions &amp; Late Filing</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Pay</div>
+              <div class="grp"><h4>Make a Payment</h4><ul><li>Make a Payment</li><li>Set Up Payment Plan</li><li>Payment History &amp; Status</li></ul></div>
+              <div class="grp"><h4>Payment Information</h4><ul><li>When to Pay</li><li>Estimated Tax</li><li>Penalty and Interest</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Refunds</div>
+              <div class="grp"><h4>Check Refund Status</h4><ul><li>Where's My Refund</li><li>Refund Timing</li></ul></div>
+              <div class="grp"><h4>Refund Options</h4><ul><li>Direct Deposit</li><li>Paper Check</li><li>Refund Issues</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Credit &amp; Deductions</div>
+              <div class="grp"><h4>Individual Credits</h4><ul><li>Child Tax Credit</li><li>EITC</li><li>Education Credits</li></ul></div>
+              <div class="grp"><h4>Business Credits</h4><ul><li>Business Expenses</li><li>R&amp;D Credit</li></ul></div>
+              <div class="grp"><h4>Tools and Calculators</h4><ul><li>Withholding Calculator</li><li>EITC Assistant</li></ul></div>
+            </div>
+            <div class="col"><div class="top">Tax Pros &amp; Resources</div>
+              <div class="grp"><h4>Forms &amp; Instructions</h4><ul><li>Find Forms</li><li>Instructions</li><li>Video Tutorials</li></ul></div>
+              <div class="grp"><h4>Get Help &amp; Support</h4><ul><li>Contact Options</li><li>Special Services</li><li>Appeal Process</li></ul></div>
+              <div class="grp"><h4>Tax Professionals</h4><ul><li>Standards</li><li>PTIN Requirements</li><li>Continuing Education</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <p class="smap-note">Sitemaps redrawn from the original diagrams, with the same labels and structure.</p>
+      </section>
+    </div>
+
+    <!-- 09 WIREFRAMES -->
+    <section class="cs-sec reveal" id="wireframes">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">09</span> wireframes</span>
+      <h2>One developed homepage instead of <em>layers of pages.</em></h2>
+      <p style="max-width:64ch;margin:16px 0 0">The original is dated and cluttered. One developed homepage replaces layered pages with condensed boxes, search, quick features, key tax dates, and an embedded AI chatbot.</p>
+      <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">proposed homepage · top</span></div><img src="images/irs/wire-home.webp" alt="Proposed homepage with Welcome to the Internal Revenue Service, Important Tax Dates, Quick Access buttons, and a search bar"></figure>
+      <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">proposed homepage · services &amp; information</span></div><img src="images/irs/wire-services.webp" alt="Services and Information boxes for File Your Taxes, Payments, Individual Taxpayers, Business Taxpayers, Tax Records, and Tax Help"></figure>
+      <p style="max-width:64ch;margin:16px 0 0">Inspired by TurboTax, forms use menus that change by selection, and news gets clearer dates and alert icons.</p>
+      <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">proposed · tax forms and resources</span></div><img src="images/irs/wire-forms.webp" alt="Tax Forms and Resources with Popular Forms, For Individuals, and For Businesses tabs and form cards with Download PDF and Instructions buttons"></figure>
+      <figure class="browser shot-wide"><div class="bar2"><i></i><i></i><i></i><span class="url">proposed · news &amp; updates and footer</span></div><img src="images/irs/wire-news.webp" alt="News and Updates cards with Alert and News tags, dates, headlines, and Read more links"><img src="images/irs/wire-footer.webp" alt="Dark footer with About IRS, Online Tools, Help and Resources, and Taxpayer Service columns and the IRS Tax Help Line" style="margin-top:2px"></figure>
+    </section>
+
+    <!-- 10 CONTENT MODELS -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="content">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">10</span> content models</span>
+        <h2>Clear, repeatable patterns for <em>tax-related content.</em></h2>
+        <p style="max-width:64ch;margin:16px 0 0">The content model keeps forms, quick actions, and alerts consistent and clear. Each object shows essentials first, with details on demand.</p>
+        <div class="dls" style="margin-bottom:8px"><span>Quick Access Tools</span><span>Language assistance</span><span>Important Dates</span><span>Tax Forms</span><span>News &amp; Alerts</span><span>User Guidance Content</span><span>Support AI bot</span></div>
+        <div class="princ" style="grid-template-columns:repeat(3,1fr)">
+          <div class="pr" style="background:var(--oat)"><h3>Tax <em>Forms</em></h3><p>Reusable blocks with name, description, download, and instructions, grouped by audience.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Quick Access <em>Tools</em></h3><p>Buttons and icons surface common intents high on the page.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>News &amp; <em>Alerts</em></h3><p>Cards with date, headline, and alert tag.</p></div>
+        </div>
+        <p style="max-width:62ch;margin:24px 0 0">Repeatable patterns let new content slot in without disrupting the layout.</p>
+      </section>
+    </div>
+
+    <!-- 11 LIMITATIONS -->
+    <section class="cs-sec reveal" id="limitations">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">11</span> limitations</span>
+      <h2>What we couldn't <em>test or build.</em></h2>
+      <div class="refl">
+        <div><h3>An AI chatbot raises serious questions</h3><p>Accuracy, privacy, and security concerns, plus legal and maintenance needs, are beyond this project.</p></div>
+        <div><h3>No prototype or testing</h3><p>Without usability testing, we can't say how changes perform across users and devices.</p></div>
+        <div><h3>Search and filters need backend work</h3><p>Better search likely needs backend and metadata changes.</p></div>
+        <div><h3>Typography and hierarchy need evaluation</h3><p>Our visual suggestions need accessibility and brand review.</p></div>
+      </div>
+    </section>
+
+    <!-- 12 APPENDIX -->
+    <section class="cs-sec reveal" id="appendix">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">12</span> appendix: user personas</span>
+      <h2>Two people we designed <em>the redesign for.</em></h2>
+      <p class="lead" style="margin-top:20px">Each persona is based on one of our two focus groups.</p>
+
+      <div class="persona">
+        <div class="who">
+          <img class="ph2" src="images/irs/persona-bijan.webp" alt="Portrait of Bijan Farhad, a smiling man with glasses and a beard">
+          <h3>Bijan Farhad</h3>
+          <dl><div><dt>Age</dt><dd>42</dd></div><div><dt>Location</dt><dd>Seattle, WA</dd></div><div><dt>Job title</dt><dd>Small Business Owner</dd></div></dl>
+        </div>
+        <div class="body">
+          <div><h4>About</h4><p>42-year old Auto repair shop owner in Seattle, Persian speaker from Iran, immigrated 8 years ago, conversational English but struggles with complex government terminology</p></div>
+          <div class="nl">
+            <div><h4>Needs</h4><ul><li>Persian language support on IRS website</li><li>Simplified navigation for business forms</li><li>Clear guidance on business deductions</li><li>Reliable translation of tax terminology</li></ul></div>
+            <div><h4>Goals</h4><ul><li>File business taxes accurately without errors</li><li>Understand available deductions for small business</li><li>Reduce dependency on expensive tax preparers</li><li>Complete filing process independently</li></ul></div>
+          </div>
+          <div class="beh"><h4>Behavior</h4><p>Enlists daughter for translation, switches between IRS site and Google Translate, abandons sessions when overwhelmed, seeks in-person help</p></div>
+          <p class="qt">“I can run a successful business and fix any car problem, but the IRS website makes me feel helpless. I shouldn't need my teenage daughter to translate government forms just to pay my taxes.”</p>
+        </div>
+      </div>
+      <p class="pcap">Based on group one: non-native English-speaking immigrants with LEP.</p>
+
+      <div class="persona pers2" style="margin-top:clamp(36px,5vw,64px)">
+        <div class="who">
+          <img class="ph2" src="images/irs/persona-maya.webp" alt="Portrait of Maya Davis, a young woman outdoors">
+          <h3>Maya Davis</h3>
+          <dl><div><dt>Age</dt><dd>18</dd></div><div><dt>Location</dt><dd>Atlanta, GA</dd></div><div><dt>Job title</dt><dd>College Student &amp; Retail Cashier</dd></div></dl>
+        </div>
+        <div class="body">
+          <div><h4>About</h4><p>18-year old college student at University of Texas, part-time retail worker, first-generation college student living independently in campus housing, financially separated from parents</p></div>
+          <div class="nl">
+            <div><h4>Needs</h4><ul><li>Simplified language and AI chatbot for instant help</li><li>Mobile-friendly interface with clean navigation</li><li>Clear guidance on required documentation and filing options</li><li>Step-by-step process with progress indicators</li></ul></div>
+            <div><h4>Goals</h4><ul><li>File taxes correctly to maintain financial aid eligibility</li><li>Maximize refund to help with college expenses</li><li>Learn the process to become self-sufficient</li><li>Complete filing quickly during busy semester</li></ul></div>
+          </div>
+          <div class="beh"><h4>Behavior</h4><p>Researches on TikTok/Reddit before visiting official sites, abandons sessions when information feels overwhelming, seeks validation from peers and online communities, procrastinates until close to deadline due to stress, expects mobile-friendly interfaces like consumer apps</p></div>
+          <p class="qt">“I can navigate Instagram and TikTok with my eyes closed, but the IRS website makes me feel like I need a PhD in accounting just to figure out which button to click first.”</p>
+        </div>
+      </div>
+      <p class="pcap">Based on group two: first-time tax filers, mostly ages 16–25.</p>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="cs-sec reveal" id="references">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#star5"/></svg> References</span>
+      <h2>Sources <em>we drew on.</em></h2>
+      <ul class="refs" style="list-style:none;padding:0;margin-top:20px;display:grid;gap:10px;font-size:.88rem;max-width:80ch">
+        <li>Internal Revenue Service. (1996). Home: Internal Revenue Service. U.S. Department of the Treasury. irs.gov</li>
+        <li>Baymard Institute. (2023). Why Baymard? baymard.com/research</li>
+        <li>Loranger, H. (2022, July 15). Simplicity wins over abundance of choice. Nielsen Norman Group.</li>
+        <li>Batalova, J., &amp; McHugh, M. (2011). Limited English Proficient Individuals in the United States: Number, Share, Growth, and Linguistic Diversity. Migration Policy Institute.</li>
+        <li>Dietrich, S., &amp; Hernandez, E. (2022a). Language Use in the United States: 2019. U.S. Census Bureau.</li>
+        <li>Dietrich, S., &amp; Hernandez, E. (2022b). What Languages Do We Speak in the United States? U.S. Census Bureau.</li>
+        <li>Jones, D. (2023, March 30). Experts warn that almost 80% of youth get tax advice from social media. Scripps News.</li>
+        <li>Probert, A. (2024, April 1). 25% of Gen Zers say they'll need a therapist to deal with tax filing stress. CNBC.</li>
+        <li>US Census Bureau. (2015, October 20). Data. Census.gov.</li>
+        <li>Whitenton, K. (2013, December 22). Minimize cognitive load to maximize usability. Nielsen Norman Group.</li>
+        <li>Zheng, G. (2015). Web Navigation Systems for Information Seeking. Encyclopedia of Information Science and Technology, Third Edition, 7693–7701.</li>
+      </ul>
+    </section>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="project-6.html">Previous: Fashion Forward</a>
+        <a class="btn primary" href="product-design.html">Back to Product Design</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>

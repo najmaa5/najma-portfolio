@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intel sustainability analysis | najma awale</title>
+<meta name="description" content="NBA three-point shooting: a Python data analysis of how the three-pointer took over the league, with an interactive court heatmap. By Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="strategy-analytics.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+    <header class="cs-hero cite">
+      <div class="copy">
+        <img class="brandmark" src="images/nba/nba-logo.png" alt="NBA logo" style="height:clamp(48px,5vw,68px)"><span class="kicker">Python · pandas · Plotly · data visualization</span>
+        <h1>NBA Three-Point Shooting</h1>
+        <p class="tagline">How the three-pointer <em>took over the league.</em></p>
+        <p class="lead">For a data programming course, I analyzed 20 years of NBA data in Python to see how three-point shooting has changed, who shoots best from each spot, and whether height matters.</p>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">zone heatmap</span></div><img src="images/nba/heatmap.webp" alt="Court heatmap of the top three-point shooter in each zone"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">3pa per game</span></div><img src="images/nba/trend.webp" alt="Line chart of three-point attempts per game rising from 2000 to 2020"></figure>
+      </div>
+    </header>
+
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>Data analyst</dd></div>
+      <div><dt>Project type</dt><dd>Data programming course</dd></div>
+      <div><dt>Data</dt><dd>NBA, 2000–2020</dd></div>
+      <div><dt>Tools</dt><dd>Python, pandas, Plotly, Matplotlib, Seaborn</dd></div>
+    </dl>
+    <div class="scope reveal"><span>data cleaning</span><span>merging datasets</span><span>trend analysis</span><span>distributions</span><span>interactive heatmap</span><span>correlation</span></div>
+
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> project overview</span>
+      <h2>How did one shot <em>change basketball?</em></h2>
+      <p class="lead" style="margin-top:20px">Teams now take about 35 threes a game, over 50% more than ten years ago. We wanted to see how that boom unfolded, and who is driving it.</p>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>~35</b><span>Threes per team, per game</span><small>Today</small></div>
+        <div class="stat"><b>50%+</b><span>Increase in ten years</span><small>From 22.4 attempts</small></div>
+        <div class="stat"><b>4</b><span>Datasets merged</span><small>Team, playoff, shot, player</small></div>
+        <div class="stat"><b>78</b><span>Court zones mapped</span><small>Top shooter in each</small></div>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>Question <em>one</em></h3><p><b>The trend.</b> How have three-point attempts per game changed since 2000?</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>Question <em>two</em></h3><p><b>The shooters.</b> Who is the most efficient in each zone, compared to the league?</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>Question <em>three</em></h3><p><b>The body.</b> How does height relate to three-point accuracy and volume?</p></div>
+      </div>
+      <div class="cols2" style="margin-top:clamp(24px,3vw,40px)">
+        <div class="colx" style="background:var(--oat);box-shadow:inset 0 0 0 2px var(--pink-deep)"><span class="k">challenge goal</span><h3>Multiple <em>datasets</em></h3><p>We combined four datasets to compare trends across seasons, teams, and player traits like height.</p></div>
+        <div class="colx" style="background:var(--oat);box-shadow:inset 0 0 0 2px var(--pink-deep)"><span class="k">challenge goal</span><h3>A new <em>library</em></h3><p>We taught ourselves Plotly, which wasn't covered in class, to build an interactive shot-zone heatmap.</p></div>
+      </div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="trend">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> the trend</span>
+        <h2>Slow for a decade, then <em>it exploded.</em></h2>
+        <p class="lead" style="margin-top:20px">Three-point volume crept up through the 2000s, then rose sharply after 2010, more than doubling by 2020.</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">average 3pa per game, regular season and playoffs</span><div class="frame" style="margin-top:0"><img src="images/nba/trend.webp" alt="Line chart of combined regular season and playoff three-point attempts per game, 2000 to 2020"></div></div>
+          <div style="background:var(--oat)"><span class="k">spread across teams, by season</span><div class="frame" style="margin-top:0"><img src="images/nba/boxplot.webp" alt="Boxplot of team three-point attempts per game by season, rising and widening over time"></div></div>
+        </div>
+        <p style="max-width:64ch;margin:20px 0 0">The boxplot shows the whole league moving up and spreading out, as some teams became three-point specialists.</p>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="zones">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> the shooters</span>
+      <h2>The best shooter from <em>every spot on the arc.</em></h2>
+      <p class="lead" style="margin-top:20px">I split the court into zones and found the top three-point shooter in each (30 attempts minimum), then compared them to the league average. Hover or tap a zone to explore.</p>
+      <div class="heat">
+        <div class="heatmap"><svg class="court" viewBox="0 7 50 40" role="img" aria-label="Court heatmap of the top three-point shooter in each zone"><rect x="0" y="7" width="50" height="40" fill="#FFFAEB"/><g fill="none" stroke="#4E2C13" stroke-opacity=".28" stroke-width=".25"><rect x=".12" y="7.12" width="49.76" height="39.76"/><rect x="17" y="28" width="16" height="19"/><path d="M3 47 L3 32.8 A23.75 23.75 0 0 1 47 32.8 L47 47"/><circle cx="25" cy="41.75" r=".75"/></g><rect class="z" data-i="0" x="45.000" y="44.389" width="2.5" height="2.611" rx=".35" fill="#4f2c14"/><rect class="z" data-i="1" x="47.500" y="44.389" width="2.5" height="2.611" rx=".35" fill="#853942"/><rect class="z" data-i="2" x="32.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#a6405e"/><rect class="z" data-i="3" x="45.000" y="41.777" width="2.5" height="2.611" rx=".35" fill="#a6405e"/><rect class="z" data-i="4" x="40.000" y="23.501" width="2.5" height="2.611" rx=".35" fill="#ad4264"/><rect class="z" data-i="5" x="7.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#b24368"/><rect class="z" data-i="6" x="15.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#b24368"/><rect class="z" data-i="7" x="10.000" y="20.889" width="2.5" height="2.611" rx=".35" fill="#b4446a"/><rect class="z" data-i="8" x="45.000" y="36.556" width="2.5" height="2.611" rx=".35" fill="#b7476d"/><rect class="z" data-i="9" x="0.000" y="36.556" width="2.5" height="2.611" rx=".35" fill="#b8486e"/><rect class="z" data-i="10" x="37.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#b8486e"/><rect class="z" data-i="11" x="0.000" y="44.389" width="2.5" height="2.611" rx=".35" fill="#b8486f"/><rect class="z" data-i="12" x="22.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#ba4c72"/><rect class="z" data-i="13" x="5.000" y="20.889" width="2.5" height="2.611" rx=".35" fill="#ba4c72"/><rect class="z" data-i="14" x="35.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#bb4c72"/><rect class="z" data-i="15" x="40.000" y="20.889" width="2.5" height="2.611" rx=".35" fill="#bb4c72"/><rect class="z" data-i="16" x="0.000" y="39.167" width="2.5" height="2.611" rx=".35" fill="#bb4c72"/><rect class="z" data-i="17" x="42.500" y="26.111" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="18" x="45.000" y="31.333" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="19" x="47.500" y="39.167" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="20" x="37.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="21" x="17.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="22" x="20.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="23" x="27.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="24" x="2.500" y="28.722" width="2.5" height="2.611" rx=".35" fill="#bc4f74"/><rect class="z" data-i="25" x="35.000" y="20.889" width="2.5" height="2.611" rx=".35" fill="#be5277"/><rect class="z" data-i="26" x="10.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#be5277"/><rect class="z" data-i="27" x="37.500" y="23.501" width="2.5" height="2.611" rx=".35" fill="#bf5377"/><rect class="z" data-i="28" x="45.000" y="39.167" width="2.5" height="2.611" rx=".35" fill="#bf5377"/><rect class="z" data-i="29" x="0.000" y="41.777" width="2.5" height="2.611" rx=".35" fill="#bf5377"/><rect class="z" data-i="30" x="17.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#bf5378"/><rect class="z" data-i="31" x="45.000" y="28.722" width="2.5" height="2.611" rx=".35" fill="#bf5378"/><rect class="z" data-i="32" x="45.000" y="33.944" width="2.5" height="2.611" rx=".35" fill="#c1567a"/><rect class="z" data-i="33" x="32.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#c35a7d"/><rect class="z" data-i="34" x="47.500" y="36.556" width="2.5" height="2.611" rx=".35" fill="#c55d7f"/><rect class="z" data-i="35" x="47.500" y="41.777" width="2.5" height="2.611" rx=".35" fill="#c75f82"/><rect class="z" data-i="36" x="7.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#c75f82"/><rect class="z" data-i="37" x="2.500" y="26.111" width="2.5" height="2.611" rx=".35" fill="#c96284"/><rect class="z" data-i="38" x="5.000" y="23.501" width="2.5" height="2.611" rx=".35" fill="#c96284"/><rect class="z" data-i="39" x="12.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#c96284"/><rect class="z" data-i="40" x="0.000" y="31.333" width="2.5" height="2.611" rx=".35" fill="#ca6385"/><rect class="z" data-i="41" x="32.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#ca6486"/><rect class="z" data-i="42" x="15.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#ca6486"/><rect class="z" data-i="43" x="25.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#cb6687"/><rect class="z" data-i="44" x="30.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#cd698a"/><rect class="z" data-i="45" x="20.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#cf6b8b"/><rect class="z" data-i="46" x="32.500" y="13.055" width="2.5" height="2.611" rx=".35" fill="#d06c8c"/><rect class="z" data-i="47" x="42.500" y="23.501" width="2.5" height="2.611" rx=".35" fill="#d06c8c"/><rect class="z" data-i="48" x="27.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#d16e8e"/><rect class="z" data-i="49" x="7.500" y="23.501" width="2.5" height="2.611" rx=".35" fill="#d16e8e"/><rect class="z" data-i="50" x="25.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#d37190"/><rect class="z" data-i="51" x="0.000" y="28.722" width="2.5" height="2.611" rx=".35" fill="#d37190"/><rect class="z" data-i="52" x="12.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#d57593"/><rect class="z" data-i="53" x="0.000" y="33.944" width="2.5" height="2.611" rx=".35" fill="#d57593"/><rect class="z" data-i="54" x="0.000" y="26.111" width="2.5" height="2.611" rx=".35" fill="#d57593"/><rect class="z" data-i="55" x="30.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#d67694"/><rect class="z" data-i="56" x="5.000" y="26.111" width="2.5" height="2.611" rx=".35" fill="#d67694"/><rect class="z" data-i="57" x="42.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#d87997"/><rect class="z" data-i="58" x="40.000" y="26.111" width="2.5" height="2.611" rx=".35" fill="#db7e9b"/><rect class="z" data-i="59" x="2.500" y="23.501" width="2.5" height="2.611" rx=".35" fill="#dc7e9b"/><rect class="z" data-i="60" x="45.000" y="26.111" width="2.5" height="2.611" rx=".35" fill="#dc7e9b"/><rect class="z" data-i="61" x="12.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#dc7f9c"/><rect class="z" data-i="62" x="42.500" y="28.722" width="2.5" height="2.611" rx=".35" fill="#dc7f9c"/><rect class="z" data-i="63" x="22.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#de819e"/><rect class="z" data-i="64" x="7.500" y="18.279" width="2.5" height="2.611" rx=".35" fill="#e187a3"/><rect class="z" data-i="65" x="22.500" y="13.055" width="2.5" height="2.611" rx=".35" fill="#e187a3"/><rect class="z" data-i="66" x="2.500" y="20.889" width="2.5" height="2.611" rx=".35" fill="#e78fa9"/><rect class="z" data-i="67" x="40.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#ee99b2"/><rect class="z" data-i="68" x="10.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#f09db5"/><rect class="z" data-i="69" x="35.000" y="15.667" width="2.5" height="2.611" rx=".35" fill="#f09db5"/><rect class="z" data-i="70" x="37.500" y="15.667" width="2.5" height="2.611" rx=".35" fill="#f4a6bc"/><rect class="z" data-i="71" x="20.000" y="13.055" width="2.5" height="2.611" rx=".35" fill="#f5abc0"/><rect class="z" data-i="72" x="22.500" y="7.834" width="2.5" height="2.611" rx=".35" fill="#f6afc3"/><rect class="z" data-i="73" x="25.000" y="13.055" width="2.5" height="2.611" rx=".35" fill="#f7b3c6"/><rect class="z" data-i="74" x="47.500" y="33.944" width="2.5" height="2.611" rx=".35" fill="#f8b9ca"/><rect class="z" data-i="75" x="15.000" y="13.055" width="2.5" height="2.611" rx=".35" fill="#fac8d6"/><rect class="z" data-i="76" x="5.000" y="18.279" width="2.5" height="2.611" rx=".35" fill="#fdd7e1"/><rect class="z" data-i="77" x="27.500" y="13.055" width="2.5" height="2.611" rx=".35" fill="#ffe3ea"/></svg>
+          <div class="legend"><span>25%</span><i></i><span>79%</span></div>
+        </div>
+        <div class="tip" id="tip" aria-live="polite"><span class="k">hover a zone</span><h3>Top shooter</h3><p>Pick a square on the court to see who shoots best there, and how far above the league average they are.</p></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>61.2%</b><span>LeBron James</span><small>Left corner · league 39.4%</small></div>
+        <div class="stat"><b>60.0%</b><span>Courtney Lee</span><small>Right corner · league 37.8%</small></div>
+        <div class="stat"><b>63.3%</b><span>Tyrese Haliburton</span><small>Right wing · league 37.0%</small></div>
+        <div class="stat"><b>55.1%</b><span>Buddy Hield</span><small>Top of the arc · league 35.9%</small></div>
+      </div>
+      <p style="max-width:64ch;margin:20px 0 0">Elite shooters specialize in specific spots. Stephen Curry is the top shooter in 7 zones, more than anyone.</p>
+    </section>
+
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="height">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">04</span> the body</span>
+        <h2>Does height <em>change the shot?</em></h2>
+        <p class="lead" style="margin-top:20px">After merging shot data with player heights, the densest cluster of accurate, high-volume shooters sits between 185 and 205 cm (about 6'1" to 6'9").</p>
+        <div class="pair">
+          <div style="background:var(--oat)"><span class="k">height vs. 3pt%, sized by attempts</span><div class="frame" style="margin-top:0"><img src="images/nba/scatter.webp" alt="Scatter plot of player height against three-point percentage"></div></div>
+          <div style="background:var(--oat)"><span class="k">average 3pt% by height group</span><div class="frame" style="margin-top:0"><img src="images/nba/heights.webp" alt="Bar chart of average three-point percentage by height group, lower for the tallest players"></div></div>
+        </div>
+        <p style="max-width:64ch;margin:20px 0 0">Guards and wings lead in accuracy, and the tallest groups are noticeably less accurate and take fewer threes, so positions still specialize in a perimeter-heavy era.</p>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="code">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">05</span> under the hood</span>
+      <h2>Cleaning, merging, and <em>comparing.</em></h2>
+      <p class="lead" style="margin-top:20px">Every function was documented and tested with doctests. This one builds the heatmap's data: league average by zone, then the best qualified shooter in each.</p>
+      <pre class="code" style="margin-top:20px">def build_zone_comparison(df):
+    # league-wide FG% in every court zone
+    league = (df.groupby(["x_bin", "y_bin"], observed=True)
+                .agg(attempts=("made", "count"), makes=("made", "sum")))
+    league["league_fg_pct"] = league["makes"] / league["attempts"]
+
+    # each player's FG% per zone, 30+ attempts only
+    zone_player = (df.groupby(["x_bin", "y_bin", "player"], observed=True)
+                     .agg(attempts=("made", "count"), makes=("made", "sum"))
+                     .reset_index())
+    zone_player["fg_pct"] = zone_player["makes"] / zone_player["attempts"]
+    zone_player = zone_player[zone_player["attempts"] >= 30]
+
+    # keep the best shooter per zone, then compare to the league
+    top = (zone_player.sort_values("fg_pct", ascending=False)
+                      .drop_duplicates(subset=["x_bin", "y_bin"]))
+    return top.merge(league[["league_fg_pct"]], on=["x_bin", "y_bin"])</pre>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="conclusion">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#burst"/></svg><span class="n">06</span> conclusion</span>
+        <h2>More threes, <em>and smarter ones.</em></h2>
+        <div class="princ">
+          <div class="pr" style="background:var(--oat)"><h3>Volume <em>exploded</em></h3><p>League-wide three-point attempts rose sharply after 2010, driven by analytics-minded, spacing-focused offenses.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Stars <em>specialize</em></h3><p>The best shooters far outperform the league in specific zones, which averages alone hide.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Height <em>still matters</em></h3><p>The most accurate, highest-volume shooters are guards and wings, even as every position shoots threes.</p></div>
+        </div>
+        <div class="dq" style="margin-top:clamp(24px,3vw,40px)">
+          <span class="k">what's next</span>
+          <p>Future work could look at how defenses adapt to the three-point boom, and how player roles keep changing.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="strategy-3.html">Previous: GRAMMY U A/B Test</a>
+        <a class="btn primary" href="strategy-analytics.html">Back to Data Analytics</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+<script>
+(function(){var Z=[[46.25,1.306,"George Hill",78.8,39.2],[48.75,1.306,"J.J. Redick",70.0,39.3],[33.75,24.806,"George Hill",64.5,36.4],[46.25,3.917,"Bob Sura",64.5,39.3],[41.25,22.194,"Tyrese Haliburton",63.3,37.0],[8.75,24.806,"Wesley Person",62.5,35.9],[16.25,30.027,"José Calderón",62.5,33.8],[11.25,24.806,"Isaiah Canaan",62.2,35.7],[46.25,9.139,"Eddie House",61.5,38.1],[1.25,9.139,"Patrick Beverley",61.3,38.0],[38.75,24.806,"Wesley Person",61.3,36.2],[1.25,1.306,"LeBron James",61.2,39.4],[23.75,30.027,"Brian Cook",60.6,36.6],[6.25,24.806,"Tyronn Lue",60.6,33.1],[36.25,27.416,"Earl Boykins",60.5,35.5],[41.25,24.806,"Luther Head",60.5,34.8],[1.25,6.527,"Seth Curry",60.5,38.4],[43.75,19.584,"Tyler Herro",60.0,36.4],[46.25,14.361,"Jaylen Brown",60.0,38.0],[48.75,6.527,"Courtney Lee",60.0,37.8],[38.75,27.416,"Damon Stoudamire",60.0,33.0],[18.75,30.027,"Kyrie Irving",60.0,34.0],[21.25,30.027,"José Calderón",60.0,34.8],[28.75,27.416,"Marvin Williams",60.0,35.4],[3.75,16.973,"Hedo Türkoğlu",60.0,37.6],[36.25,24.806,"Michael Finley",59.5,35.5],[11.25,27.416,"Duncan Robinson",59.5,34.6],[38.75,22.194,"Paul Pierce",59.4,35.8],[46.25,6.527,"Eric Piatkowski",59.4,38.8],[1.25,3.917,"Tyronn Lue",59.4,39.4],[18.75,27.416,"Joe Harris",59.3,35.7],[46.25,16.973,"Mickaël Piétrus",59.3,36.2],[46.25,11.75,"Wayne Ellington",58.8,37.9],[33.75,27.416,"Beno Udrih",58.1,35.3],[48.75,9.139,"Klay Thompson",57.6,37.5],[48.75,3.917,"Kirk Hinrich",57.1,38.3],[8.75,30.027,"Stephen Curry",57.1,27.0],[3.75,19.584,"Toney Douglas",56.7,36.2],[6.25,22.194,"Henry Walker",56.7,36.1],[13.75,27.416,"Troy Hudson",56.7,35.8],[1.25,14.361,"Daniel Gibson",56.4,37.9],[33.75,30.027,"Peja Stojaković",56.2,33.6],[16.25,27.416,"Ryan Anderson",56.2,35.4],[26.25,30.027,"Steve Blake",56.0,35.5],[31.25,27.416,"Kyle Korver",55.4,35.6],[21.25,27.416,"Buddy Hield",55.1,35.9],[33.75,32.639,"Damian Lillard",54.8,29.2],[43.75,22.194,"Al Harrington",54.8,34.7],[28.75,30.027,"Fred VanVleet",54.5,33.6],[8.75,22.194,"Patrick Patterson",54.5,36.2],[26.25,27.416,"Kevin Durant",54.0,35.3],[1.25,16.973,"J.J. Redick",54.0,35.7],[13.75,24.806,"Jamal Murray",53.3,35.2],[1.25,11.75,"Kyrie Irving",53.3,37.8],[1.25,19.584,"Gilbert Arenas",53.3,32.1],[31.25,30.027,"Brent Barry",53.1,33.6],[6.25,19.584,"Kent Bazemore",53.1,36.4],[43.75,24.806,"Stephen Curry",52.5,32.8],[41.25,19.584,"Damian Lillard",51.7,36.5],[3.75,22.194,"Khris Middleton",51.6,34.3],[46.25,19.584,"Antawn Jamison",51.6,35.5],[13.75,30.027,"Stephen Jackson",51.5,33.0],[43.75,16.973,"Devin Booker",51.5,36.7],[23.75,27.416,"Jameer Nelson",51.0,35.7],[8.75,27.416,"Quentin Richardson",50.0,32.2],[23.75,32.639,"Trae Young",50.0,30.9],[3.75,24.806,"Stephen Curry",48.6,31.7],[41.25,27.416,"Joe Johnson",46.7,29.5],[11.25,30.027,"Stephen Curry",46.0,30.6],[36.25,30.027,"Stephen Curry",46.0,31.8],[38.75,30.027,"Stephen Curry",44.1,27.6],[21.25,32.639,"Rasheed Wallace",42.4,30.5],[23.75,37.861,"Trae Young",41.2,18.4],[26.25,32.639,"Chauncey Billups",40.0,32.1],[48.75,11.75,"Joe Johnson",38.2,37.5],[16.25,32.639,"Damian Lillard",33.3,28.3],[6.25,27.416,"Kobe Bryant",28.9,28.3],[28.75,32.639,"Stephen Curry",25.0,30.8]];var tip=document.getElementById('tip');if(!tip)return;
+var cells=document.querySelectorAll('.court .z');var cur=null;
+function show(i){var r=Z[i];if(cur)cur.classList.remove('on');cur=cells[i];cur.classList.add('on');
+tip.querySelector('.k').textContent='Zone '+r[0].toFixed(1)+', '+r[1].toFixed(1);
+tip.querySelector('h3').textContent=r[2];
+tip.querySelector('p').innerHTML='<b>'+r[3].toFixed(1)+'%</b> from three here, vs. a league average of <b>'+r[4].toFixed(1)+'%</b> (+'+(r[3]-r[4]).toFixed(1)+' points).';}
+cells.forEach(function(c){var i=+c.getAttribute('data-i');c.addEventListener('mouseenter',function(){show(i)});c.addEventListener('click',function(){show(i)});});
+})();
+</script>
+
+</body>
+</html>

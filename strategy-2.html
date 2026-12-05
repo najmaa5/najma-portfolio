@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intel sustainability analysis | najma awale</title>
+<meta name="description" content="Disney+ strategy: SQL and Python data visualizations built on AI-synthesized data to make the case for investing in Disney+. By Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="strategy-analytics.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+    <header class="cs-hero cite">
+      <div class="copy">
+        <img class="brandmark" src="images/disney/disney-logo.png" alt="Disney+ logo" style="height:clamp(64px,7vw,96px)">
+        <span class="kicker">SQL · Python · data storytelling · strategy</span>
+        <h1>Disney+ Strategy</h1>
+        <p class="tagline">Using data to make the case for <em>investing in Disney+.</em></p>
+        <p class="lead">For a database and SQL class, I used AI-generated data to build SQL-backed visualizations and a pitch for why Disney+ deserves investment.</p>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">streams by device</span></div><img src="images/disney/devices.webp" alt="Bar chart of streams by device type"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">minutes watched</span></div><img src="images/disney/minutes.webp" alt="Bar chart of minutes watched by title"></figure>
+      </div>
+    </header>
+
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>Data analyst · presenter</dd></div>
+      <div><dt>Project type</dt><dd>Database and SQL class</dd></div>
+      <div><dt>Data</dt><dd>AI-synthesized</dd></div>
+      <div><dt>Tools</dt><dd>SQL Server, Python, Jupyter</dd></div>
+    </dl>
+    <div class="scope reveal"><span>SQL queries</span><span>Matplotlib</span><span>Jupyter notebook</span><span>data visualization</span><span>investment pitch</span></div>
+
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> the brief</span>
+      <h2>You've been bought out. <em>Now convince us.</em></h2>
+      <p class="lead" style="margin-top:20px">The scenario: a media company acquires several streaming services and has one budget to split. The task was to argue, with data, that Disney+ deserves a share.</p>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>4</b><span>Arguments</span><small>Each with a visualization</small></div>
+        <div class="stat"><b>30</b><span>Genres</span><small>In the catalog</small></div>
+        <div class="stat"><b>10</b><span>Subscription tiers</span><small>From $5 to $30 a month</small></div>
+        <div class="stat"><b>5</b><span>Device types</span><small>Streams spread across all</small></div>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>The <em>challenge</em></h3><p><b>Make the case.</b> Show why Disney+ is worth spotlighting, scaling, or funding.</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>The <em>approach</em></h3><p><b>SQL, then Python.</b> Query the database, chart the results, and explain each one.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>The <em>deliverable</em></h3><p><b>A notebook and a pitch.</b> Code and charts, plus a short deck.</p></div>
+      </div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="why">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> why Disney+</span>
+        <h2>A service built for <em>families and fans.</em></h2>
+        <p class="lead" style="margin-top:20px">Disney+ streams movies, series, and live content, mainly for families, kids, and fans of Disney franchises. The goal: grow subscriptions and reach by offering something for everyone.</p>
+        <div class="dls" style="margin-top:clamp(20px,3vw,32px)"><span>Multiple profiles</span><span>Offline downloads</span><span>Parental controls</span><span>Bundles with Hulu and ESPN+</span></div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="arguments">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> four arguments</span>
+      <h2>Four charts, <em>one pitch.</em></h2>
+      <div class="arg" style="background:var(--pink)">
+        <span class="k">argument 1 · catalog variety</span>
+        <h3>30 genres, including <em>niches others skip</em></h3>
+        <p>Most major services offer around 10 to 15 genres. Disney+ spans 30, from Westerns and Anime to Kids Educational and Food &amp; Cooking, which reaches audiences competitors overlook.</p>
+        <div class="genres"><span style="background:var(--pink)">Action</span><span style="background:var(--mint)">Adventure</span><span style="background:var(--pink-deep)">Anime</span><span style="background:var(--pink)">Biography</span><span style="background:var(--mint)">Comedy</span><span style="background:var(--pink-deep)">Crime</span><span style="background:var(--pink)">Documentary</span><span style="background:var(--mint)">Drama</span><span style="background:var(--pink-deep)">Family</span><span style="background:var(--pink)">Fantasy</span><span style="background:var(--mint)">Food &amp; Cooking</span><span style="background:var(--pink-deep)">Game Shows</span><span style="background:var(--pink)">Historical</span><span style="background:var(--mint)">Holiday Specials</span><span style="background:var(--pink-deep)">Horror</span><span style="background:var(--pink)">Kids &amp; Animation</span><span style="background:var(--mint)">Kids Educational</span><span style="background:var(--pink-deep)">Music Videos</span><span style="background:var(--pink)">Musical</span><span style="background:var(--mint)">Mystery</span><span style="background:var(--pink-deep)">News</span><span style="background:var(--pink)">Reality TV</span><span style="background:var(--mint)">Romance</span><span style="background:var(--pink-deep)">Science &amp; Nature</span><span style="background:var(--pink)">Sci-Fi</span><span style="background:var(--mint)">Short Films</span><span style="background:var(--pink-deep)">Sports</span><span style="background:var(--pink)">Thriller</span><span style="background:var(--mint)">Travel</span><span style="background:var(--pink-deep)">Western</span></div>
+      </div>
+      <div class="arg" style="background:var(--mint)">
+        <span class="k">argument 2 · subscription variety</span>
+        <h3>Ten tiers, <em>growing across the board</em></h3>
+        <p>Every tier grew through 2024, and the bundles climbed fastest. People value multi-platform access, so bundles are where investment would go furthest.</p>
+        <div class="tiers"><div class="tier" style="background:var(--pink)"><b>$8</b><span>Basic with Ads</span><small>per month</small></div><div class="tier" style="background:var(--mint)"><b>$11</b><span>Basic</span><small>per month</small></div><div class="tier" style="background:var(--pink-deep)"><b>$14</b><span>Standard</span><small>per month</small></div><div class="tier" style="background:var(--pink)"><b>$16</b><span>Premium</span><small>per month</small></div><div class="tier" style="background:var(--mint)"><b>$20</b><span>Family Plan</span><small>per month</small></div><div class="tier" style="background:var(--pink-deep)"><b>$5</b><span>Student</span><small>per month</small></div><div class="tier" style="background:var(--pink)"><b>$25</b><span>Bundle Trio</span><small>per month</small></div><div class="tier" style="background:var(--mint)"><b>$30</b><span>Premium Bundle</span><small>per month</small></div><div class="tier" style="background:var(--pink-deep)"><b>$110</b><span>Annual Basic</span><small>per year</small></div><div class="tier" style="background:var(--pink)"><b>$140</b><span>Annual Standard</span><small>per year</small></div></div>
+        <div class="frame"><img src="images/disney/growth.webp" alt="Line chart of subscriptions per tier from January to December 2024, rising across every tier"></div>
+      </div>
+      <div class="arg" style="background:var(--pink-deep)">
+        <span class="k">argument 3 · platform reach</span>
+        <h3>Viewers are <em>active on every device</em></h3>
+        <p>Streaming sticks and TVs lead, but consoles, phones, and tablets make up a big share. A balanced audience makes the service more stable and lower risk to fund.</p>
+        <div class="hbars"><div class="hb"><span>Streaming stick</span><div><i style="width:100.0%;background:var(--oat)"></i></div><b>30%</b></div><div class="hb"><span>TV</span><div><i style="width:66.7%;background:var(--mint)"></i></div><b>20%</b></div><div class="hb"><span>Phone</span><div><i style="width:66.7%;background:var(--oat)"></i></div><b>20%</b></div><div class="hb"><span>Console</span><div><i style="width:66.7%;background:var(--mint)"></i></div><b>20%</b></div><div class="hb"><span>Tablet</span><div><i style="width:33.3%;background:var(--oat)"></i></div><b>10%</b></div></div>
+      </div>
+      <div class="arg" style="background:var(--oat);box-shadow:inset 0 0 0 2px var(--pink-deep)">
+        <span class="k">argument 4 · engagement</span>
+        <h3>People <em>actually watch</em> what they start</h3>
+        <p>Wakanda Forever led with 85 minutes watched. Ahsoka was watched for 50 minutes against a 45-minute runtime. Movies bring people in, and shows keep them watching.</p>
+        <div class="hbars"><div class="hb"><span>Wakanda Forever</span><div><i style="width:100.0%;background:var(--pink)"></i></div><b>85 min</b></div><div class="hb"><span>The Lion King</span><div><i style="width:64.7%;background:var(--mint)"></i></div><b>55 min</b></div><div class="hb"><span>Ahsoka</span><div><i style="width:58.8%;background:var(--pink)"></i></div><b>50 min</b></div><div class="hb"><span>Frozen II</span><div><i style="width:41.2%;background:var(--mint)"></i></div><b>35 min</b></div><div class="hb"><span>The Mandalorian</span><div><i style="width:35.3%;background:var(--pink)"></i></div><b>30 min</b></div><div class="hb"><span>Soul</span><div><i style="width:35.3%;background:var(--mint)"></i></div><b>30 min</b></div><div class="hb"><span>Loki</span><div><i style="width:29.4%;background:var(--pink)"></i></div><b>25 min</b></div><div class="hb"><span>Encanto</span><div><i style="width:23.5%;background:var(--mint)"></i></div><b>20 min</b></div><div class="hb"><span>The Avengers</span><div><i style="width:17.6%;background:var(--pink)"></i></div><b>15 min</b></div></div>
+      </div>
+    </section>
+
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="sql">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">04</span> under the hood</span>
+        <h2>Every chart starts with <em>a SQL query.</em></h2>
+        <p class="lead" style="margin-top:20px">I joined tables for streams, devices, and content, then charted the results in Python with Matplotlib. Two of the queries:</p>
+        <div class="cols2" style="margin-top:clamp(24px,3vw,40px)">
+          <div class="colx" style="background:var(--oat)"><span class="k">streams by device</span><pre class="code">SELECT d.category AS device_category,
+       COUNT(*)  AS stream_count
+FROM Stream s
+JOIN Device d ON s.device_type = d.type
+GROUP BY d.category
+ORDER BY stream_count DESC;</pre></div>
+          <div class="colx" style="background:var(--oat)"><span class="k">minutes watched by title</span><pre class="code">SELECT user_id, title, duration, type,
+       DATEDIFF(MINUTE, s.stream_start_time,
+                        s.stream_end_time) AS min_watched
+FROM Content c
+JOIN Stream s ON c.content_id = s.content_id
+ORDER BY type;</pre></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="deck">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">05</span> the pitch deck</span>
+      <h2>Six slides, <em>one argument each.</em></h2>
+      <div class="gal"><img src="images/disney/deck1.webp" alt="Slide 1 of the Disney+ strategy deck"><img src="images/disney/deck2.webp" alt="Slide 2 of the Disney+ strategy deck"><img src="images/disney/deck3.webp" alt="Slide 3 of the Disney+ strategy deck"><img src="images/disney/deck4.webp" alt="Slide 4 of the Disney+ strategy deck"><img src="images/disney/deck5.webp" alt="Slide 5 of the Disney+ strategy deck"><img src="images/disney/deck6.webp" alt="Slide 6 of the Disney+ strategy deck"></div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="next">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#burst"/></svg><span class="n">06</span> takeaway</span>
+        <h2>Breadth wins, and <em>bundles lead.</em></h2>
+        <div class="dq" style="margin-top:clamp(24px,3vw,40px)">
+          <span class="k">the pitch</span>
+          <p>Disney+ pairs a wide catalog and flexible pricing with an audience active on every device, which makes it a low-risk, high-growth bet.</p>
+        </div>
+        <p style="max-width:64ch;margin:20px 0 0">The data was AI-generated and the viewing sample small, so the next step would be to repeat these queries on real viewing data.</p>
+      </section>
+    </div>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="strategy-1.html">Previous: Intel Sustainability</a>
+        <a class="btn" href="strategy-analytics.html">Back to Data Analytics</a>
+        <a class="btn primary" href="strategy-3.html">Next: GRAMMY U A/B Test</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>

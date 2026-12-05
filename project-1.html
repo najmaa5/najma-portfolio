@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>safesprout | najma awale</title>
+<meta name="description" content="SafeSprout: a research-driven mobile gardening companion. A product design case study by Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product-design.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+
+    <!-- HERO -->
+    <header class="cs-hero">
+      <div class="copy">
+        <span class="kicker">product design · UX research · mobile experience</span>
+        <h1>SafeSprout</h1>
+        <p class="tagline">Taking the guesswork out of <em>growing.</em></p>
+        <p class="lead">Making gardening more approachable through personalized plant care, environmental insights, and community-driven learning.</p>
+      </div>
+      <div class="hphones" aria-hidden="false">
+        <svg class="ico hs1" aria-hidden="true"><use href="#sparkle"/></svg>
+        <svg class="ico hs2" aria-hidden="true"><use href="#flower"/></svg>
+        <figure class="phone mock"><img src="images/safesprout/scr-dashboard.webp" alt="SafeSprout My Plants dashboard with care rings and a growth chart"></figure>
+        <figure class="phone mock"><img src="images/safesprout/scr-community.webp" alt="SafeSprout community feed with a seedling photo"></figure>
+      </div>
+    </header>
+
+    <!-- META -->
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>UX/UI designer, researcher</dd></div>
+      <div><dt>Duration</dt><dd>12 weeks</dd></div>
+      <div><dt>Team</dt><dd>3 designers</dd></div>
+      <div><dt>Tools</dt><dd>Figma</dd></div>
+      <div><dt>Project type</dt><dd>Academic · University of Washington</dd></div>
+      <div><dt>Deliverables</dt><dd>Prototype, design specification</dd></div>
+    </dl>
+    <div class="scope reveal"><span>user research</span><span>product ideation</span><span>information architecture</span><span>interface design</span><span>prototyping</span><span>usability evaluation</span></div>
+
+    <!-- 01 OVERVIEW -->
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> project overview</span>
+      <h2>A gardening companion for people who <em>aren’t experts yet.</em></h2>
+      <div class="two">
+        <p>A mobile gardening companion that helps beginners care for plants with confidence, through plant tracking, AI troubleshooting, environmental mapping, and community.</p>
+        <p>One app replaces scattered gardening resources, making plant care less uncertain and more rewarding.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12</b><span>Weeks</span><small>Research, design and iteration</small></div>
+        <div class="stat"><b>8</b><span>Participants</span><small>Discovery and evaluation</small></div>
+        <div class="stat"><b>5</b><span>Core features</span><small>One connected experience</small></div>
+      </div>
+      <p class="note">These figures communicate project scope rather than product performance.</p>
+      <div class="contrib">
+        <svg class="ico" aria-hidden="true"><use href="#burst"/></svg>
+        <div>
+          <h3>My <em>contribution</em></h3>
+          <p>In a team of three, I worked on research, concept, interface design, and documentation. I led the plant tracking dashboard and environmental mapping tool.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 CHALLENGE -->
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="challenge">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> the challenge</span>
+        <h2>Gardening shouldn’t require becoming <em>an expert.</em></h2>
+        <div class="two">
+          <div>
+            <p>Gardening is good for us, but for busy beginners in unfamiliar spaces, getting started can feel harder than it's worth.</p>
+            <p>It started with us: university students who wanted more nature in our lives but struggled to keep even a houseplant alive.</p>
+          </div>
+          <div>
+            <p>Gardening information is everywhere but scattered across identification apps, forums, trackers, and websites. Users have to piece it together themselves.</p>
+            <p>For beginners, that means conflicting advice, unfamiliar terms, and no way to know what fits their conditions.</p>
+          </div>
+        </div>
+
+        <div class="frag" role="img" aria-label="Diagram: scattered gardening resources versus one connected experience">
+          <div class="pile"><span>Plant ID apps</span><span>Online forums</span><span>Care trackers</span><span>Encyclopedia sites</span><span>Weather apps</span></div>
+          <div class="arrow">→</div>
+          <div class="one">SafeSprout<small>one connected experience</small></div>
+        </div>
+        <p class="note">A fragmented experience: existing resources address individual needs but leave gardeners responsible for synthesizing information across platforms.</p>
+
+        <figure class="fig narrow">
+          <img src="images/safesprout/survey.webp" alt="Bar chart: reasons newcomers started participating in lawn and garden activities, 2020. Good for mental health 49%, due to the COVID-19 pandemic 49%, more available time 43%.">
+          <figcaption>Why newcomers started gardening, 2020. Figure from our design specification (source: garden, 2021).</figcaption>
+        </figure>
+
+        <div class="dq">
+          <span class="k">design question</span>
+          <p>How might we reduce the uncertainty associated with gardening and empower beginners to care for their plants with <em>greater confidence?</em></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 03 RESEARCH -->
+    <section class="cs-sec reveal" id="research">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> research and discovery</span>
+      <h2>Understanding the barriers to <em>successful gardening.</em></h2>
+      <div class="two">
+        <p>We ran two in-depth interviews with gardeners at contrasting stages of experience.</p>
+        <p>We used participatory and value-sensitive methods to uncover motivations, not just functional needs. The sample was small, but the contrast surfaced early opportunities.</p>
+      </div>
+      <div class="pcards">
+        <div class="pc" style="background:var(--pink)"><span class="who">participant 01</span><h3>Experienced gardener</h3><p class="sm">Recruited through an online gardening community. We explored existing care routines, learning experiences, troubleshooting methods, and challenges over time.</p></div>
+        <div class="pc" style="background:var(--mint)"><span class="who">participant 02</span><h3>Aspiring gardener</h3><p class="sm">Interested in gardening with no previous experience. We explored motivations, perceived barriers, expectations, and concerns about the responsibility of plant care.</p></div>
+      </div>
+
+      <h3 style="margin-top:clamp(40px,6vw,72px)">What we <em>discovered</em></h3>
+      <div class="insights">
+        <div class="ins" style="background:var(--pink)">
+          <div>
+            <span class="k">insight 01</span>
+            <h3>Learning through failure creates unnecessary <em>uncertainty.</em></h3>
+            <blockquote>“There was a lot more guess and check work in gardening than I expected going into it, most of what I know now has been learned through error.”<cite>Participant 01 · Experienced gardener</cite></blockquote>
+          </div>
+          <div>
+            <p>Our experienced gardener learned by trial and error, usually after something went wrong. That pointed to an opening for preventative guidance.</p>
+            <div class="opp"><b>Design opportunity:</b> Provide contextual environmental information and troubleshooting assistance that helps gardeners anticipate and respond to potential issues.</div>
+          </div>
+        </div>
+        <div class="ins" style="background:var(--mint)">
+          <div>
+            <span class="k">insight 02</span>
+            <h3>Fear of failure discourages <em>participation.</em></h3>
+            <blockquote>“It seems demanding, and plants are pretty delicate. It looks hard trying to keep something alive when even slight mistakes can kill it.”<cite>Participant 02 · Aspiring gardener</cite></blockquote>
+          </div>
+          <div>
+            <p>Our aspiring gardener feared making mistakes and losing a plant. Low confidence was a barrier before starting, so the product had to make care feel manageable, not just offer more education.</p>
+            <div class="opp"><b>Design opportunity:</b> Break down ongoing plant care into understandable responsibilities, visible progress, and accessible guidance.</div>
+          </div>
+        </div>
+        <div class="ins" style="background:var(--pink-deep)">
+          <div>
+            <span class="k">insight 03</span>
+            <h3>General information doesn’t always address individual <em>needs.</em></h3>
+            <blockquote>“Google is always available, but sometimes Google doesn’t have the answer to your specific situation.”<cite>Participant 02 · Aspiring gardener</cite></blockquote>
+          </div>
+          <div>
+            <p>Advice depends on species, location, season, and sunlight. Existing sources leave beginners to interpret all of it alone.</p>
+            <div class="opp"><b>Design opportunity:</b> Develop a personalized experience that considers plant characteristics, environmental conditions, and care history when providing guidance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DEFINE -->
+    <section class="cs-sec reveal" id="define">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">04</span> defining the product</span>
+      <h2>Translating research into <em>design priorities.</em></h2>
+      <div class="two">
+        <p>SafeSprout shifted from a general gardening resource to personalized support: the right information for each user's immediate needs.</p>
+        <p>We established three guiding design principles.</p>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><span class="n">1</span><h3>Simplify, rather than <em>overwhelm.</em></h3><p>Organize complex gardening information into focused, understandable experiences that minimize the effort required to find relevant guidance.</p></div>
+        <div class="pr" style="background:var(--mint)"><span class="n">2</span><h3>Make information <em>contextual.</em></h3><p>Consider the individual plant, its environment, and its care history rather than relying exclusively on generalized recommendations.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><span class="n">3</span><h3>Support confidence and <em>independence.</em></h3><p>Help users understand their plants’ needs and make informed decisions without becoming entirely dependent on automated assistance.</p></div>
+      </div>
+
+      <h3 style="margin-top:clamp(48px,7vw,88px)">From research findings to <em>product features</em></h3>
+      <p class="lead" style="margin-top:12px">We translated findings into functional requirements, so every feature answered an identifiable user need rather than introducing technology for its own sake.</p>
+      <table class="mtable">
+        <thead><tr><th>Research finding</th><th>Design response</th></tr></thead>
+        <tbody>
+          <tr><td>Gardening involves extensive trial and error.</td><td>Environmental mapping and AI-assisted troubleshooting.</td></tr>
+          <tr><td>Beginners are intimidated by ongoing care responsibilities.</td><td>Personalized plant tracking and maintenance reminders.</td></tr>
+          <tr><td>General advice lacks individual context.</td><td>Recommendations informed by plant history and environmental conditions.</td></tr>
+          <tr><td>Gardening knowledge is fragmented across resources.</td><td>A centralized experience connecting tracking, scanning, mapping, and community support.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:clamp(48px,7vw,88px)">Structuring the <em>experience</em></h3>
+      <div class="two">
+        <p>Five primary destinations, each matching a distinct user intention, keep the information architecture simple for beginners.</p>
+        <p>My Plants is the central reference for ongoing care. The other destinations cover troubleshooting, mapping, community, and personalization.</p>
+      </div>
+      <figure class="fig">
+        <img src="images/safesprout/flowchart.webp" alt="Flowchart of the SafeSprout user flow from the home page through AI scan, mapping, community, and account">
+        <figcaption>User flow and information architecture, adapted from the original design specification.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 FINAL DESIGN -->
+    <section class="cs-sec" id="design">
+      <div class="reveal">
+        <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">05</span> the final design</span>
+        <h2>A connected experience for every stage of <em>growing.</em></h2>
+        <div class="two">
+          <p>Five connected experiences support gardeners from first planting decisions to ongoing care.</p>
+          <p>My primary design contributions focused on two questions within the gardening journey:<br><em style="font-size:1.6rem;line-height:1.2;display:block;margin-top:8px">Where should I grow my plants, and how do I keep them healthy?</em></p>
+        </div>
+      </div>
+      <div class="screens reveal">
+        <figure class="scr"><div class="phone sm mock"><img src="images/safesprout/scr-dashboard.webp" alt="My Plants dashboard"></div><figcaption>My Plants</figcaption></figure>
+        <figure class="scr"><div class="phone sm mock"><img src="images/safesprout/scr-scan.webp" alt="AI plant scan camera screen"></div><figcaption>AI Scan</figcaption></figure>
+        <figure class="scr"><div class="phone sm mock"><img src="images/safesprout/scr-feed.webp" alt="Community feed"></div><figcaption>Community</figcaption></figure>
+        <figure class="scr"><div class="phone sm mock"><img src="images/safesprout/scr-map.webp" alt="Mapping search screen"></div><figcaption>Mapping</figcaption></figure>
+        <figure class="scr"><div class="phone sm mock"><img src="images/safesprout/scr-account.webp" alt="Account and personalization screen"></div><figcaption>Account</figcaption></figure>
+      </div>
+
+      <!-- dashboard -->
+      <div class="feat reveal" style="background:var(--mint)">
+        <div class="vis"><figure class="phone mock"><img src="images/safesprout/scr-dashboard.webp" alt="Plant tracking dashboard"></figure></div>
+        <div>
+          <span class="tag2">primary design contribution · data visualization · interaction design</span>
+          <h3>Plant tracking <em>dashboard</em></h3>
+          <p><b>Making everyday care easier.</b> The My Plants dashboard puts watering, sunlight, and growth tracking in one place, so users don't rely on memory or scattered tools.</p>
+          <ul class="pts">
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Organized around individual plants.</b> Each card groups sunlight, watering, and fertilization, giving users a consistent structure as their collection grows.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Information shown visually.</b> Circular progress rings give an immediate read on maintenance, so many plants fit without excessive density.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Long-term growth made visible.</b> A height chart tracks change over time and reinforces a sense of accomplishment by making gradual progress tangible.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Powered by user input.</b> The dashboard reflects the care users record, rather than assuming maintenance happened automatically.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="max-width:60ch;margin-inline:auto;text-align:center">Testing showed our landing page confused people, so the dashboard became the app's entry point.</p>
+
+      <!-- mapping -->
+      <div class="feat rev reveal" style="background:var(--pink)">
+        <div class="vis">
+          <figure class="phone mock"><img src="images/safesprout/scr-map.webp" alt="Map with a location search field and a location panel showing weather, air quality, and window orientation"></figure>
+        </div>
+        <div>
+          <span class="tag2">primary design contribution · location-based experience · information design</span>
+          <h3>Environmental <em>mapping</em></h3>
+          <p><b>Better decisions before planting.</b> Most tools react to problems. Mapping connects a user's surroundings to their plants' needs, so care starts preventatively.</p>
+          <ul class="pts">
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Environmental data in context.</b> Local weather, temperature, humidity, and seasonal variation, gathered in one gardening-specific place instead of across weather services and searches.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>A familiar interaction model.</b> A recognizable map separates choosing a location from understanding it, with no new pattern to learn.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Different growing spaces.</b> Directional guidance, including north- and south-facing window orientation, supports urban gardeners and indoor houseplants as well as small outdoor gardens.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#sparkle"/></svg><span><b>Planning meets ongoing care.</b> Mapping supports preventative decisions; the dashboard supports upkeep once a plant has been placed.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- supporting -->
+      <div class="reveal">
+        <h3 style="margin-top:clamp(48px,7vw,88px)">Supporting the broader <em>gardening journey</em></h3>
+        <p class="lead" style="margin-top:12px">Alongside my two primary features, we developed three more experiences as a team to cover additional needs from our research.</p>
+        <div class="trio">
+          <div class="tc" style="background:var(--pink-deep)"><div class="phone sm mock"><img src="images/safesprout/scr-report.webp" alt="AI scan report with a health score, issues identified, and recommended fixes"></div><span class="k">AI plant scan</span><h3>Personalized <em>troubleshooting</em></h3><p>A proposed camera-based check that combines plant photos, care history, and environment for more individualized guidance.</p></div>
+          <div class="tc" style="background:var(--pink)"><div class="phone sm mock"><img src="images/safesprout/scr-feed.webp" alt="Community feed"></div><span class="k">community</span><h3>Learning through <em>shared experience</em></h3><p>A space to ask questions, share progress, and learn from experienced gardeners, with proposed verification and moderation against misinformation.</p></div>
+          <div class="tc" style="background:var(--mint)"><div class="phone sm mock"><img src="images/safesprout/scr-account.webp" alt="Account and personalization"></div><span class="k">account and personalization</span><h3>Supporting individual <em>routines</em></h3><p>Customizable maintenance reminders, notification preferences, privacy settings, and a photo gallery let users adapt the experience and document their gardening journey over time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 EVALUATION -->
+    <section class="cs-sec reveal" id="evaluation">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#star5"/></svg><span class="n">06</span> evaluation and iteration</span>
+      <h2>Designing through feedback, <em>not assumptions.</em></h2>
+      <p class="lead" style="margin-top:20px">After discovery interviews, we evaluated SafeSprout with three methods.</p>
+      <div class="methods">
+        <div class="mth" style="background:var(--pink)"><span class="n">01</span><h3>Cognitive walkthrough</h3><div class="who">3 participants · early design sketches</div><p>Evaluated how people with limited gardening experience understood the product’s functionality and where the proposed experience had gaps.</p></div>
+        <div class="mth" style="background:var(--mint)"><span class="n">02</span><h3>Usability testing</h3><div class="who">3 additional participants · prototype</div><p>Explored navigation challenges, the clarity of individual features, and expectations around the proposed technologies.</p></div>
+        <div class="mth" style="background:var(--pink-deep)"><span class="n">03</span><h3>Heuristic evaluation</h3><div class="who">same 3 participants</div><p>Examined the interface against usability principles, finding ways to improve user control, recognition, and navigation clarity.</p></div>
+      </div>
+
+      <h3 style="margin-top:clamp(48px,7vw,88px)">Key design <em>iterations</em></h3>
+
+      <div class="iter">
+        <div class="it-h"><span class="n">01</span><h3>Prioritizing utility on the landing page</h3></div>
+        <div class="ba">
+          <div><span class="k">initial design</span><h4>Unclear entry point</h4><p class="bnote">A landing page that left first-time users unsure where to start.</p></div>
+          <div><span class="k">revised design</span><h4>Task-oriented dashboard</h4><div class="phone sm mock" style="max-width:150px;margin:0 auto"><img src="images/safesprout/scr-dashboard.webp" alt="Revised dashboard landing screen"></div></div>
+        </div>
+        <div class="wlr">
+          <div><h4>What we learned</h4><p>Participants found the original landing page confusing, suggesting the initial experience didn’t make clear where to begin.</p></div>
+          <div><h4>How we responded</h4><p>We made the My Plants dashboard the primary landing experience, with immediate access to plants, maintenance information, and recorded growth.</p></div>
+          <div><h4>Design rationale</h4><p>Returning users arrive with a care need, so the dashboard cuts navigation and gives daily use a clear start.</p></div>
+        </div>
+      </div>
+
+      <div class="iter">
+        <div class="it-h"><span class="n">02</span><h3>Improving user control within focused experiences</h3></div>
+        <div class="ba">
+          <div><span class="k">initial design</span><h4>No clear way to exit mapping</h4><p class="bnote">Mapping and scanning screens hid the main navigation bar, leaving no obvious way back.</p></div>
+          <div><span class="k">revised design</span><h4>Explicit back navigation</h4><div class="phone sm mock" style="max-width:150px;margin:0 auto"><img src="images/safesprout/scr-detail.webp" alt="Mapping screen with a back arrow at the top"></div></div>
+        </div>
+        <div class="wlr">
+          <div><h4>What we learned</h4><p>During heuristic evaluation, participants struggled to exit the mapping and AI scanning screens because those experiences temporarily removed the main navigation bar.</p></div>
+          <div><h4>How we responded</h4><p>We added explicit back-navigation controls at the top of the relevant screens, giving users a recognizable way back to the broader app.</p></div>
+          <div><h4>Design rationale</h4><p>Supports user control and freedom: people should always know how to leave an experience.</p></div>
+        </div>
+      </div>
+
+      <div class="iter">
+        <div class="it-h"><span class="n">03</span><h3>Reducing reliance on unfamiliar icons</h3></div>
+        <div class="ba">
+          <div><span class="k">initial design</span><h4>Icon-only navigation</h4><p class="bnote">Navigation relied on icons alone, so each destination had to be decoded or remembered.</p></div>
+          <div><span class="k">revised design</span><h4>Labeled navigation</h4><div class="navstrip" role="img" aria-label="Revised navigation bar with labels: My Plants, Scan, Community, Mapping, Account"></div></div>
+        </div>
+        <div class="wlr">
+          <div><h4>What we learned</h4><p>Participants said the original navigation icons didn’t communicate their functionality clearly enough, forcing them to interpret or remember each symbol.</p></div>
+          <div><h4>How we responded</h4><p>We added descriptive text labels alongside the icons to make each destination more recognizable.</p></div>
+          <div><h4>Design rationale</h4><p>Favors recognition over recall: for beginners, clear labels beat icon-only navigation.</p></div>
+        </div>
+      </div>
+
+      <div class="iter">
+        <div class="it-h"><span class="n">04</span><h3>Making community interactions more meaningful</h3></div>
+        <div class="two" style="margin-top:18px">
+          <p>Our cognitive walkthrough showed participants wanted more direct interaction with other gardeners, including messaging and expert verification.</p>
+          <p>We borrowed familiar social patterns, combining visual sharing with structured discussion and upvoting, to make community a place for exchanging knowledge.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:clamp(48px,7vw,88px)">Findings from <em>each test</em></h3>
+      <div class="findings">
+        <div class="fcol" style="background:var(--pink)"><h4>Usability testing</h4><ul><li>Friction when navigating the AI scanning page</li><li>Original landing page was confusing, so we settled on the stats page</li><li>Need for a minimal design</li></ul></div>
+        <div class="fcol" style="background:var(--mint)"><h4>Cognitive walkthrough</h4><ul><li>Expressed need for a messaging feature</li><li>Requested a verification aspect so users can reach out to professionals</li><li>Requested an upvote feature in the forums</li></ul></div>
+        <div class="fcol" style="background:var(--pink-deep)"><h4>Heuristic evaluation</h4><ul><li>Low user freedom; need for easier entering and exiting of certain features</li><li>Adjusting feature icons for easier recognition</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 07 OUTCOME -->
+    <section class="cs-sec reveal" id="outcome">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">07</span> outcome and limitations</span>
+      <h2>Establishing a foundation for more <em>approachable gardening.</em></h2>
+      <div class="two">
+        <p>In 12 weeks, we built a research-informed mobile prototype of five connected experiences that reduce uncertainty and make plant care more relevant.</p>
+        <p>The outcome: an exploratory Figma prototype and a design specification covering functionality, research, evaluation, and technical considerations.</p>
+      </div>
+      <h3 style="margin-top:clamp(40px,6vw,72px)">Recognizing the <em>limitations</em></h3>
+      <div class="limits">
+        <div class="lim" style="background:var(--pink)"><h3>Scope</h3><p>An academic concept, not a shipped app. We did not measure long-term engagement, outcomes, or confidence.</p><p>It targets beginner, casual, and domestic gardeners, and is geared toward small-scale gardening rather than large agricultural operations.</p></div>
+        <div class="lim" style="background:var(--mint)"><h3>Research and feasibility</h3><p>The limited sample means our findings are initial qualitative insights, not conclusions that generalize to all gardeners.</p><p>AI assessment and environmental data raise open questions about accuracy and reliability that need feasibility testing.</p></div>
+      </div>
+    </section>
+
+    <!-- 08 REFLECTION -->
+    <section class="cs-sec reveal" id="reflection">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">08</span> reflection</span>
+      <h2>What I learned as a <em>designer.</em></h2>
+      <div class="refl">
+        <div><h3>Understanding the problem beyond its functional requirements</h3><p>Understand why users hesitate, not just where they struggle. Fear of failure can decide whether someone starts at all.</p></div>
+        <div><h3>Designing information around user comprehension</h3><p>Good information design means knowing what matters to users and how to prioritize it.</p></div>
+        <div><h3>Allowing research to challenge design decisions</h3><p>Choices that felt intuitive to us, like icon-only navigation, created friction in testing. Test assumptions early.</p></div>
+        <div><h3>Considering the relationship between features</h3><p>Mapping, tracking, AI, and community only work as a whole, so a shared product vision mattered as much as my own screens.</p></div>
+      </div>
+      <div class="diff">
+        <h3>What I would do <em>differently</em></h3>
+        <ol>
+          <li><b>Prioritize a focused MVP.</b> Refine the features that give beginners the most immediate value first.</li>
+          <li><b>Validate AI feasibility.</b> Find what phone cameras can reliably assess versus what needs user input or external data.</li>
+          <li><b>More task-based testing.</b> Test setting up a plant, finding a location, and logging care with a broader range of beginners.</li>
+          <li><b>Explore long-term use.</b> Study several weeks of use to see if it builds consistent care and confidence.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="project-2.html">Previous: Cite Me</a>
+        <a class="btn" href="product-design.html">Back to Product Design</a>
+        <a class="btn primary" href="project-5.html">Next: Every Drop Counts</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intel sustainability analysis | najma awale</title>
+<meta name="description" content="Intel sustainability analysis: an Excel analysis of 19,719 repurposed devices, with findings on energy and CO2 savings and recommendations. By Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="strategy-analytics.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+    <header class="cs-hero cite">
+      <div class="copy">
+        <img class="brandmark" src="images/intel/intel-logo.png" alt="Intel logo"><span class="kicker">data analytics · Excel · sustainability · recommendations</span>
+        <h1>Intel Sustainability</h1>
+        <p class="tagline">What 19,719 second-life devices <em>do for the planet.</em></p>
+        <p class="lead">I analyzed Intel's device repurposing data in Excel to measure the energy and carbon it saves, then presented Intel's wider sustainability progress in a five-slide deck.</p>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">devices by age</span></div><img src="images/intel/ages.webp" alt="Bar chart of repurposed devices by age, peaking at 3 and 4 years old"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">energy saved by age</span></div><img src="images/intel/energy.webp" alt="Bar chart of average yearly energy savings rising with device age"></figure>
+      </div>
+    </header>
+
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>Data analyst</dd></div>
+      <div><dt>Deliverables</dt><dd>Excel analysis, presentation</dd></div>
+      <div><dt>Dataset</dt><dd>19,719 devices</dd></div>
+      <div><dt>Tools</dt><dd>Excel · Keynote</dd></div>
+    </dl>
+    <div class="scope reveal"><span>data cleaning</span><span>countif</span><span>averageif</span><span>summary tables</span><span>insights</span><span>recommendations</span><span>data storytelling</span><span>presentation</span></div>
+
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> project overview</span>
+      <h2>How much does a second life <em>actually save?</em></h2>
+      <p class="lead" style="margin-top:20px">Intel repurposes used laptops and desktops instead of replacing them. I was asked to measure the sustainability impact of that program and recommend where to focus.</p>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>19,719</b><span>Devices repurposed</span><small>Laptops and desktops</small></div>
+        <div class="stat"><b>560,638</b><span>kWh saved a year</span><small>vs. new devices</small></div>
+        <div class="stat"><b>276</b><span>Tons of CO₂ avoided</span><small>Per year</small></div>
+        <div class="stat"><b>47</b><span>Homes powered</span><small>At 12,000 kWh a year each</small></div>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>The <em>question</em></h3><p><b>What is the impact?</b> How much energy and carbon does repurposing really save, and where is it highest?</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>The <em>approach</em></h3><p><b>Excel, start to finish.</b> Organized the data, calculated key metrics, and looked for patterns.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>The <em>deliverable</em></h3><p><b>A findings presentation.</b> Insights and recommendations Intel can act on.</p></div>
+      </div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="data">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> the data</span>
+        <h2>Nine columns, <em>one device per row.</em></h2>
+        <p class="lead" style="margin-top:20px">Each row is a repurposed device: six numeric columns and three text columns. I calculated each device's age as 2024 minus its model year, so I could compare devices by age.</p>
+        <div class="dls" style="margin-top:clamp(20px,3vw,32px)"><span>Device ID</span><span>Device type</span><span>Model year</span><span>Device age</span><span>Power use (W)</span><span>Energy saved (kWh)</span><span>CO₂ saved</span><span>Region</span><span>Recycling rate</span></div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="findings">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> key findings</span>
+      <h2>Newer devices bring the numbers. <em>Older ones bring the savings.</em></h2>
+      <p class="lead" style="margin-top:20px">Using COUNTIF and AVERAGEIF, I broke the data down by age and device type.</p>
+      <div class="cols2" style="margin-top:clamp(24px,3vw,40px)">
+        <div class="colx" style="background:var(--pink)"><span class="k">volume</span><h3>Most devices are <em>under 5</em></h3><p>13,278 repurposed devices are under 5 years old, versus 6,441 aged 5 or more. Three-year-olds lead with 5,683.</p></div>
+        <div class="colx" style="background:var(--mint)"><span class="k">impact per device</span><h3>Savings <em>climb with age</em></h3><p>The average 1-year-old device saves 12.13 kWh a year. An 8-year-old saves 52.53 kWh, more than four times as much.</p></div>
+      </div>
+      <div class="pair">
+        <div style="background:var(--pink)"><span class="k">devices repurposed, by age</span><img src="images/intel/ages.webp" alt="Bar chart of repurposed devices by age, peaking at 3 and 4 years old" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+        <div style="background:var(--mint)"><span class="k">average energy saved, by age</span><img src="images/intel/energy.webp" alt="Bar chart of average yearly energy savings by device age, rising from 12 to 53 kWh" style="border-radius:12px;display:block;width:100%;height:auto"></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><b>16,512</b><span>Laptops</span><small>28.37 kWh average saved</small></div>
+        <div class="stat"><b>3,207</b><span>Desktops</span><small>28.77 kWh average saved</small></div>
+        <div class="stat"><b>3.9 yrs</b><span>Average device age</span><small>28.43 kWh average saved</small></div>
+      </div>
+      <p style="max-width:64ch;margin:20px 0 0">Desktops save slightly more per device, but laptops make up most of what Intel repurposes.</p>
+    </section>
+
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="recs">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">04</span> recommendations</span>
+        <h2>Where Intel should <em>focus next.</em></h2>
+        <div class="princ">
+          <div class="pr" style="background:var(--oat)"><h3>Target <em>older devices</em></h3><p>Prioritize devices aged 5 to 8, which save 35 to 53 kWh each, while keeping the high volume of newer laptops.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Screen <em>before refurbishing</em></h3><p>Older devices may need repairs or lack software support. Check repair cost and remaining life first.</p></div>
+          <div class="pr" style="background:var(--oat)"><h3>Make drop-off <em>easy</em></h3><p>People keep unused devices at home. Partner with employers, schools, and community sites for trade-ins.</p></div>
+        </div>
+        <div class="dq" style="margin-top:clamp(24px,3vw,40px)">
+          <span class="k">the takeaway</span>
+          <p>Extending device life cuts the energy and emissions of replacing equipment, and the biggest gains per device are in the older ones.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="presentation">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">05</span> the presentation</span>
+      <h2>Five slides, <em>one story of progress.</em></h2>
+      <p class="lead" style="margin-top:20px">I closed with a deck on Intel's sustainability progress from 2019 to 2025: each slide leads with a headline, one number, and why it matters.</p>
+      <div class="slides">
+        <div class="slide">
+          <div class="sl-info" style="background:var(--mint)">
+            <span class="k">01 / 05 · renewable energy</span>
+            <h3>99% of global electricity came from <em>renewable sources</em> in 2025</h3>
+            <div class="big"><b>+28 pts</b><span>Renewable electricity rose from 71% in 2019 to 99% in 2025.</span></div>
+            <p><b>Why it matters.</b> A major shift in Intel’s electricity sourcing, even as manufacturing stays energy intensive.</p>
+          </div>
+          <div class="sl-chart"><img src="images/intel/s1.webp" alt="Chart for renewable energy, 2019 to 2025"></div>
+        </div>
+        <div class="slide rev">
+          <div class="sl-info" style="background:var(--pink)">
+            <span class="k">02 / 05 · climate impact</span>
+            <h3>Emissions fell 16% since 2019, <em>but rose in 2025</em></h3>
+            <div class="big"><b>−15.9%</b><span>From 1.57 to 1.32 million metric tons CO₂e since 2019.</span></div>
+            <p><b>Why it matters.</b> 2025 emissions were 10% above 2024, so a credible climate story shows both trends.</p>
+          </div>
+          <div class="sl-chart"><img src="images/intel/s2.webp" alt="Chart for climate impact, 2019 to 2025"></div>
+        </div>
+        <div class="slide">
+          <div class="sl-info" style="background:var(--pink-deep)">
+            <span class="k">03 / 05 · water stewardship</span>
+            <h3>Water withdrawal fell <em>12%</em> from 2019 levels</h3>
+            <div class="big"><b>−11.9%</b><span>From 12.6 to 11.1 billion gallons withdrawn.</span></div>
+            <p><b>Why it matters.</b> Net positive water progress improved from 90% to 103%, though it eased from 106% in 2024.</p>
+          </div>
+          <div class="sl-chart"><img src="images/intel/s3.webp" alt="Chart for water stewardship, 2019 to 2025"></div>
+        </div>
+        <div class="slide rev">
+          <div class="sl-info" style="background:var(--mint)">
+            <span class="k">04 / 05 · waste management</span>
+            <h3>Intel generated <em>nearly 36% less waste</em></h3>
+            <div class="big"><b>−35.7%</b><span>From 387,000 to 249,000 short tons.</span></div>
+            <p><b>Why it matters.</b> The share going to landfill also fell, from 6% in 2023 to 3% in 2025.</p>
+          </div>
+          <div class="sl-chart"><img src="images/intel/s4.webp" alt="Chart for waste management, 2019 to 2025"></div>
+        </div>
+        <div class="slide">
+          <div class="sl-info" style="background:var(--pink)">
+            <span class="k">05 / 05 · community impact</span>
+            <h3>Charitable giving rose 46% <em>while volunteerism fell</em></h3>
+            <div class="big"><b>$109.6 million</b><span>Given in 2025, up from $75.1 million in 2019.</span></div>
+            <p><b>Why it matters.</b> Employee volunteerism fell from 39% to 16%: financial giving and participation tell different stories.</p>
+          </div>
+          <div class="sl-chart"><img src="images/intel/s5.webp" alt="Chart for community impact, 2019 to 2025"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="strategy-analytics.html">Back to Data Analytics</a>
+        <a class="btn primary" href="strategy-2.html">Next: Disney+ Strategy</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intel sustainability analysis | najma awale</title>
+<meta name="description" content="GRAMMY U A/B test: designing and analyzing an Instagram ad experiment for The Recording Academy, with a recommendation on what to do next. By Najma Awale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="sticky-prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2Z"/></symbol>
+  <symbol id="burst" viewBox="0 0 100 100"><polygon points="50,2 59.2,27.8 83.9,16.1 72.2,40.8 98,50 72.2,59.2 83.9,83.9 59.2,72.2 50,98 40.8,72.2 16.1,83.9 27.8,59.2 2,50 27.8,40.8 16.1,16.1 40.8,27.8"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38"/></symbol>
+  <symbol id="flower" viewBox="0 0 100 100"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="50" cy="50" r="22"/></symbol>
+</svg>
+<div class="cs-page">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <nav aria-label="Main" class="pnavbar">
+    <a class="logo" href="index.html">Najma Awale</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="strategy-analytics.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#know">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="cs">
+    <header class="cs-hero cite">
+      <div class="copy">
+        <img class="brandmark" src="images/grammy/grammy-logo.png" alt="GRAMMY logo" style="height:clamp(96px,10vw,140px);background:var(--toffee);padding:clamp(10px,1.2vw,16px);border-radius:22px;width:auto">
+        <span class="kicker">A/B testing · statistics · marketing analytics · Excel</span>
+        <h1>GRAMMY U A/B Test</h1>
+        <p class="tagline">Does a clearer call to action <em>win more members?</em></p>
+        <p class="lead">I designed and analyzed an Instagram ad experiment for The Recording Academy, then recommended what to do with a result that is promising but not yet proven.</p>
+      </div>
+      <div class="hbrowsers">
+        <svg class="ico" style="width:36px;height:36px;top:2%;right:4%" aria-hidden="true"><use href="#sparkle"/></svg>
+        <figure class="browser hb1"><div class="bar2"><i></i><i></i><i></i><span class="url">conversion by cta</span></div><img src="images/grammy/conversion.webp" alt="Bar chart of conversion rate: 3.13 percent for Learn More and 3.85 percent for Become a GRAMMY U Member"></figure>
+        <figure class="browser hb2"><div class="bar2"><i></i><i></i><i></i><span class="url">is the lift real?</span></div><img src="images/grammy/significance.webp" alt="P-value of 0.082 shown against the 0.05 significance threshold"></figure>
+      </div>
+    </header>
+
+    <dl class="meta reveal">
+      <div><dt>Role</dt><dd>Data analyst</dd></div>
+      <div><dt>Client</dt><dd>Recording Academy · GRAMMY U</dd></div>
+      <div><dt>Data</dt><dd>7,896 Instagram users</dd></div>
+      <div><dt>Tools</dt><dd>Excel, A/B test calculators</dd></div>
+    </dl>
+    <div class="scope reveal"><span>hypotheses</span><span>sample size</span><span>confounding factors</span><span>conversion rates</span><span>significance testing</span><span>recommendation</span><span>cost analysis</span></div>
+
+    <section class="cs-sec reveal" id="overview">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg><span class="n">01</span> project overview</span>
+      <h2>Can three words <em>grow a membership?</em></h2>
+      <p class="lead" style="margin-top:20px">GRAMMY U is the Academy's program for music students. Its Instagram ad said "Learn More". We tested whether "Become a GRAMMY U Member" would bring in more sign-ups.</p>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat"><b>7,896</b><span>Users in the test</span><small>Split into two groups</small></div>
+        <div class="stat"><b>3.13%</b><span>Control converted</span><small>"Learn More"</small></div>
+        <div class="stat"><b>3.85%</b><span>Test converted</span><small>"Become a GRAMMY U Member"</small></div>
+        <div class="stat"><b>+23%</b><span>Relative lift</span><small>p = 0.082</small></div>
+      </div>
+      <div class="princ">
+        <div class="pr" style="background:var(--pink)"><h3>The <em>question</em></h3><p><b>Does the new CTA convert better?</b> And is the difference real or just noise?</p></div>
+        <div class="pr" style="background:var(--mint)"><h3>The <em>approach</em></h3><p><b>Design, run, interpret.</b> Hypotheses, sample size, risks, then a significance test.</p></div>
+        <div class="pr" style="background:var(--pink-deep)"><h3>The <em>deliverable</em></h3><p><b>A clear recommendation.</b> What to do next, and what it would cost.</p></div>
+      </div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="design">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#star5"/></svg><span class="n">02</span> test design</span>
+        <h2>Setting the test up <em>to be fair.</em></h2>
+        <div class="cols2" style="margin-top:clamp(24px,3vw,40px)">
+          <div class="colx" style="background:var(--oat)"><span class="k">null hypothesis</span><h3>No <em>difference</em></h3><p>Changing the CTA does not change the GRAMMY U membership conversion rate.</p></div>
+          <div class="colx" style="background:var(--oat)"><span class="k">alternative hypothesis</span><h3>A <em>better</em> CTA</h3><p>The conversion rate differs between the two CTAs, and we expect the new one to increase sign-ups.</p></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat"><b>3% to 4%</b><span>Goal</span><small>Conversion rate</small></div>
+          <div class="stat"><b>33%</b><span>Minimum detectable effect</span><small>The lift we aimed to detect</small></div>
+          <div class="stat"><b>6,900</b><span>Sample size needed</span><small>We reached 7,896</small></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="risks">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#flower"/></svg><span class="n">03</span> validity</span>
+      <h2>How do we know the test is <em>valid?</em></h2>
+      <p class="lead" style="margin-top:20px">I looked for factors that could skew the results and planned how to prevent them.</p>
+      <div class="cols2" style="margin-top:clamp(24px,3vw,40px)">
+        <div class="colx" style="background:var(--pink)"><span class="k">risk 1</span><h3>Audience <em>differences</em></h3><p>One group might include more students already interested in music careers.</p><p style="margin-top:.8em"><b>Fix:</b> randomly assign eligible users to separate groups with identical targeting.</p></div>
+        <div class="colx" style="background:var(--mint)"><span class="k">risk 2</span><h3>Timing and <em>ad delivery</em></h3><p>One CTA could run during a big music event or get better placements.</p><p style="margin-top:.8em"><b>Fix:</b> run both ads at once with the same budget, placements, and creative, and don't stop early.</p></div>
+      </div>
+    </section>
+
+    <div class="tint mint reveal">
+      <section class="cs-sec" id="results">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#sparkle"/></svg><span class="n">04</span> results</span>
+        <h2>The new CTA won, <em>but is it proven?</em></h2>
+        <div class="hbars" style="background:var(--oat)">
+          <div class="hb"><span>Learn More (control)</span><div><i style="width:81.3%;background:var(--pink)"></i></div><b>3.13%</b></div>
+          <div class="hb"><span>Become a GRAMMY U Member (test)</span><div><i style="width:100%;background:var(--pink-deep)"></i></div><b>3.85%</b></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><b>119</b><span>Control joins</span><small>Of 3,797 users</small></div>
+          <div class="stat"><b>158</b><span>Test joins</span><small>Of 4,099 users</small></div>
+          <div class="stat"><b>+0.72</b><span>Percentage points</span><small>Test minus control</small></div>
+          <div class="stat"><b>0.082</b><span>p-value</span><small>z = 1.74</small></div>
+        </div>
+        <div class="dq" style="margin-top:clamp(24px,3vw,40px)">
+          <span class="k">the verdict</span>
+          <p>The test group performed better, but with p above 0.05 the difference is not statistically significant at 95% confidence, so we can't reject the null hypothesis.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-sec reveal" id="recommendation">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#burst"/></svg><span class="n">05</span> recommendation</span>
+      <h2>Keep testing, <em>don't switch yet.</em></h2>
+      <p class="lead" style="margin-top:20px">I'd run more ads with the new CTA as a controlled follow-up experiment instead of replacing the original right away. A 23% lift is promising, and the wording states the action clearly, but the evidence isn't conclusive.</p>
+      <div class="steps6" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stp" style="background:var(--pink)"><span class="n">01</span><h3>Plan ahead</h3><p>Set the sample size and decision rule before the next test.</p></div>
+        <div class="stp" style="background:var(--mint)"><span class="n">02</span><h3>Track real sign-ups</h3><p>Measure completed memberships, not just clicks.</p></div>
+        <div class="stp" style="background:var(--pink-deep)"><span class="n">03</span><h3>Adopt if reliable</h3><p>Switch if the lift holds up and acquisition costs are acceptable.</p></div>
+      </div>
+    </section>
+
+    <div class="tint pink reveal">
+      <section class="cs-sec" id="business">
+        <span class="lbl"><svg class="ico" aria-hidden="true" fill="currentColor"><use href="#burst"/></svg><span class="n">06</span> business impact</span>
+        <h2>More sign-ups only matter <em>if they're worth the cost.</em></h2>
+        <p class="lead" style="margin-top:20px">A new CTA might bring more clicks that never turn into members. I'd compare cost per acquired member, not cost per click, and weigh it against each member's long-term value.</p>
+        <p style="margin:20px 0 0;font-weight:700">Data I'd ask for, by CTA:</p>
+        <div class="dls" style="margin-top:12px"><span>Ad spend</span><span>Impressions</span><span>Clicks</span><span>Application starts</span><span>Completed memberships</span><span>Membership revenue</span><span>Retention and renewals</span><span>Event and mentorship participation</span></div>
+        <div class="dq" style="margin-top:clamp(24px,3vw,40px)">
+          <span class="k">the takeaway</span>
+          <p>Optimizing for membership, not clicks, supports the Academy's year-round mission of reaching and keeping music students.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="cs-next">
+      <span class="lbl"><svg class="ico pk" aria-hidden="true"><use href="#sparkle"/></svg> Thanks for reading</span>
+      <h2>Want to see <em>more?</em></h2>
+      <div class="row2">
+        <a class="btn" href="strategy-2.html">Previous: Disney+ Strategy</a>
+        <a class="btn" href="strategy-analytics.html">Back to Data Analytics</a>
+        <a class="btn primary" href="strategy-4.html">Next: NBA Three-Point Shooting</a>
+</div>
+    </div>
+  </article>
+</div>
+<footer class="foot"><span>Najma Awale</span><span>Product design portfolio, 2026</span></footer>
+<script src="cs.js"></script>
+</body>
+</html>
