@@ -229,3 +229,7 @@ html:not(.js) .pc .x{display:none}
 .pc .crs li{white-space:nowrap}
 @media(max-width:820px){.pc .crs li{white-space:normal}}
 .pc .rows.edu{max-width:none;width:100%}
+
+/* top-right lily balances the bottom one */
+.photo .plily.l3{right:-9%;top:3%;width:26%;transform:scaleX(-1) rotate(-12deg);animation-delay:-4s}
+@media(max-width:820px){.photo .plily.l3{right:-6%;top:1%;width:26%}}
