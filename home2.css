@@ -230,6 +230,9 @@ html:not(.js) .pc .x{display:none}
 @media(max-width:820px){.pc .crs li{white-space:normal}}
 .pc .rows.edu{max-width:none;width:100%}
 
-/* top-right lily balances the bottom one */
-.photo .plily.l3{right:-9%;top:3%;width:26%;transform:scaleX(-1) rotate(-12deg);animation-delay:-4s}
-@media(max-width:820px){.photo .plily.l3{right:-6%;top:1%;width:26%}}
+
+/* tilt the two lilies differently (the bob animation used to wipe out their rotation) */
+@keyframes plbob{from{transform:var(--t) translateY(0)}to{transform:var(--t) translateY(-9px)}}
+.photo .plily{animation-name:plbob}
+.photo .plily.l1{--t:rotate(-24deg);transform:var(--t)}
+.photo .plily.l2{--t:scaleX(-1) rotate(-14deg);transform:var(--t)}
