@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spark: a child-friendly AI learning buddy that asks before it answers. A prototype by Najma Awale.">
+<link rel="icon" href="apple.png">
+<title>Spark: think-it-through buddy</title>
+<meta name="claude:search" content="Spark is a child-friendly AI chatbot website with learning scaffolds built into the conversation. Kids share their own guess before Spark helps, use a hint ladder instead of getting answers, see how sure the AI is, catch planted mistakes in detective mode and take quick quizzes. It has a cozy scrapbook look on oatmilk grid paper with strawberry colours, buttons and washi tape, plus a teacher view with transcripts and flags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cozy, patient, encouraging; a friend at a picnic who asks good questions.
+   IDEA: a scrapbook journal: your notes in pink, Spark's notes taped in, buttons and stars around the edges.
+   PICTURE: the user's apple drawing as Spark, and a strawberry basket that fills with YOUR thinking.
+   COLOUR and TYPE: strawberry picking palette on oatmilk grid paper, dark brown ink; Inter for the interface + Source Serif 4 for Spark's voice and headings, like Claude's chat.
+   LAYOUT: chat app: sidebar of chats and tools, big conversation, composer at the bottom; sidebar becomes a drawer on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e3,#231912);--paper:light-dark(#fffaf1,#2f231a);--ink:light-dark(#4a2e1e,#f6e9d6);--soft:light-dark(#86664e,#c9ad90);--line:light-dark(#eadcc4,#4a382a);--grid:light-dark(rgba(178,126,73,.13),rgba(255,238,203,.06));--straw:#E63F25;--ging:light-dark(#FECBCB,#5a2f2c);--butter:#FFCB5D;--leaf:#799E60;--cream:light-dark(#FFEECB,#3a2c1e);--basket:#B27E49}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;font-weight:400;overflow:hidden;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{margin:0;line-height:1.1;font-family:"Source Serif 4",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.hand{font-family:"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);padding:8px 14px;font-weight:500}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.deco{position:absolute;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="btn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="currentColor"/><circle cx="20" cy="20" r="13" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/><g fill="rgba(0,0,0,.22)"><circle cx="15.5" cy="15.5" r="2.6"/><circle cx="24.5" cy="15.5" r="2.6"/><circle cx="15.5" cy="24.5" r="2.6"/><circle cx="24.5" cy="24.5" r="2.6"/></g><circle cx="13" cy="10" r="4" fill="rgba(255,255,255,.35)"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 3l5 11 12 1.5-9 8 2.6 12L20 29.6 9.4 35.5 12 23.5l-9-8L15 14z" fill="currentColor" stroke="rgba(0,0,0,.08)" stroke-linejoin="round" stroke-width="2"/><circle cx="17" cy="19" r="1.8" fill="rgba(0,0,0,.2)"/><circle cx="23" cy="19" r="1.8" fill="rgba(0,0,0,.2)"/></symbol>
+    <symbol id="berry" viewBox="0 0 40 40"><path d="M20 12c9 0 14 4 13 10-1 7-7 14-13 15C14 36 8 29 7 22 6 16 11 12 20 12z" fill="#E63F25"/><path d="M20 13l-7-4 5 .5L20 5l2 4.5 5-.5z" fill="#799E60"/><g fill="#FFCB5D"><circle cx="15" cy="20" r="1.2"/><circle cx="24" cy="19" r="1.2"/><circle cx="20" cy="25" r="1.2"/><circle cx="14" cy="27" r="1.2"/><circle cx="26" cy="27" r="1.2"/><circle cx="20" cy="31" r="1.2"/></g></symbol>
+    <symbol id="flower" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="10" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="4" fill="#FFCB5D"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);height:100dvh}
+.side{position:relative;overflow:hidden auto;background:var(--paper);border-right:1.5px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:16px}
+.logo{display:flex;gap:10px;align-items:center}
+.logo img{width:46px;height:auto}
+.logo h1{font-size:24px}
+.logo span{display:block;font-size:15px;color:var(--soft);line-height:1.1}
+.new{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--straw);border-color:var(--straw);color:#fff;font-weight:600}
+.lbl{font-size:18px;color:var(--soft);margin:0 0 4px}
+.chats{display:grid;gap:4px}
+.chats button{text-align:left;border:0;background:transparent;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 10px;border-radius:10px}
+.chats button[aria-current=true]{background:var(--cream);font-weight:600}
+.chats .empty{font-size:14px;color:var(--soft);padding:4px 10px}
+.basket{background:var(--cream);border-radius:18px;padding:14px;position:relative}
+.basket .big{font-size:34px;font-weight:600;line-height:1;color:var(--straw)}
+.track{height:14px;border-radius:99px;background:repeating-linear-gradient(45deg,#c9dcb9 0 6px,#b4cc9f 6px 12px);overflow:hidden;margin:10px 0 6px}
+.fill{height:100%;width:0;background:var(--straw);border-radius:99px;transition:width .5s}
+.small{font-size:13.5px;color:var(--soft)}
+.side select{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px;font-size:16px}
+.side .foot{margin-top:auto;display:grid;gap:8px}
+.scrim{display:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(74,46,30,.15)}.side.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;background:rgba(40,25,15,.3);z-index:15}}
+</style>
+<div class="app">
+  <aside class="side" id="side" aria-label="Chats and tools">
+    <svg class="deco" style="width:34px;height:34px;right:14px;top:16px;color:#a9c4de;transform:rotate(-12deg)"><use href="#btn"/></svg>
+    <div class="logo"><img src="apple.png" alt="Spark, an apple with stars and flowers inside"><div><h1>Spark</h1><span class="hand">think-it-through buddy</span></div></div>
+    <button class="new" id="newChat" type="button"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>New chat</button>
+    <div><p class="lbl hand">My chats</p><div class="chats" id="chats"></div></div>
+    <div class="basket">
+      <p class="lbl hand" style="margin:0">My thinking basket</p>
+      <div class="big" id="pct">–</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="small" id="basketNote">Red is your thinking. Green is help from Spark.</div>
+    </div>
+    <div><label class="lbl hand" for="stage">How old are you?</label>
+      <select id="stage"><option value="concrete">7 to 11</option><option value="formal" selected>12 or older</option></select></div>
+    <div class="foot">
+      <button type="button" id="teachBtn">Teacher view</button>
+      <span class="small">Spark helps you think. It won't do your work for you.</span>
+    </div>
+    <svg class="deco" style="width:30px;height:30px;left:-6px;bottom:120px;color:#f2b7c6;transform:rotate(18deg)"><use href="#star"/></svg>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+<style>
+.main{display:flex;flex-direction:column;height:100dvh;position:relative}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);min-height:60px}
+.bar h2{font-size:17px;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{display:none;border:0;background:transparent;padding:8px}
+@media(max-width:820px){.menu{display:inline-flex}}
+.feed{flex:1;overflow-y:auto;padding:8px max(3vw,14px) 24px}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hello{position:relative;text-align:center;padding:6vh 10px 10px}
+.hello img{width:min(170px,40vw);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.hello h2{font-size:clamp(30px,5vw,44px);margin-top:10px}
+.hello p{color:var(--soft);max-width:460px;margin:8px auto 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:28px;text-align:left}
+.note{position:relative;border:0;border-radius:6px 6px 14px 14px;padding:22px 14px 14px;font-size:15.5px;line-height:1.4;box-shadow:0 2px 0 rgba(74,46,30,.08),0 8px 18px -10px rgba(74,46,30,.35);color:#4a2e1e;transition:transform .15s}
+.note:hover{transform:rotate(-1deg) translateY(-2px)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,203,93,.7);border-radius:2px}
+.note:nth-child(1){background:#FECBCB}.note:nth-child(2){background:#FFEECB}.note:nth-child(3){background:#dfe9d3}
+.note small{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:#86664e;margin-bottom:2px}
+</style>
+  <main class="main">
+    <div class="bar">
+      <button class="menu" id="menu" type="button" aria-label="Open chats"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h2 id="title">New chat</h2>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"><div class="col" id="col"></div></div>
+
+<style>
+.row{display:flex;gap:10px;align-items:flex-start}
+.kid{align-self:flex-end;max-width:min(560px,86%);background:var(--ging);padding:12px 16px;border-radius:20px 20px 6px 20px;white-space:pre-wrap}
+.sp{align-self:flex-start;max-width:min(640px,94%)}
+.sp img{width:34px;flex:none;margin-top:4px}
+.sp .body{position:relative;font-family:"Source Serif 4",Georgia,serif;font-size:17.5px;line-height:1.6;background:var(--paper);border:1.5px solid var(--line);padding:14px 16px;border-radius:6px 20px 20px 20px;white-space:pre-wrap}
+.sp .body::after{content:"";position:absolute;top:-8px;right:18px;width:48px;height:16px;background:rgba(121,158,96,.45);transform:rotate(4deg);border-radius:2px}
+.sp .ask{display:block;margin-top:10px;font-weight:600}
+.sp .tags{font-family:Inter,system-ui,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:14px;white-space:normal}
+.tag{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;padding:1px 10px;border-radius:4px;white-space:nowrap}
+.t-sure{background:#dfe9d3;color:#3f5a2f}.t-fairly{background:#FFEECB;color:#7a5418}.t-not{background:#FECBCB;color:#8f2a1a}
+.chk{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 44px}
+.acts button{min-height:40px;padding:6px 12px;font-size:14.5px;border-radius:99px;background:var(--paper)}
+.acts button.hl{background:var(--butter);border-color:var(--butter);color:#4a2e1e}
+.sysn{align-self:center;font-size:14.5px;color:var(--soft);text-align:center;max-width:90%}
+.card{align-self:stretch;margin-left:44px;background:var(--cream);border-radius:18px;padding:16px;position:relative}
+.card h3{font-size:18px;margin-bottom:6px}
+.card textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);font-size:16px}
+.card .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;margin-top:6px}
+.opt.right{background:#dfe9d3;border-color:var(--leaf);color:#3f5a2f}.opt.wrong{background:#FECBCB;border-color:var(--straw);color:#8f2a1a}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--basket);margin-right:4px;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+@media(max-width:600px){.hello .deco{display:none}.hello{padding-top:2vh}.acts,.card{margin-left:0}.sp img{width:28px}}
+</style>
+
+<style>
+.dock{padding:0 max(3vw,14px) 14px}
+.composer{max-width:760px;margin:0 auto;background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px -18px rgba(74,46,30,.5)}
+.cue{font-family:"Source Serif 4",Georgia,serif;font-size:16px;color:var(--straw);margin:2px 0 2px}
+.composer textarea{width:100%;border:0;background:transparent;resize:none;font-size:16.5px;max-height:180px;padding:6px 0;outline:0}
+.ctl{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;gap:6px;align-items:center;border-radius:99px;min-height:40px;padding:6px 12px;font-size:14.5px}
+.pill[aria-pressed=true]{background:var(--ging);border-color:var(--straw);color:var(--ink)}
+.send{margin-left:auto;width:46px;height:46px;padding:0;border-radius:50%;background:var(--straw);border-color:var(--straw);color:#fff;display:grid;place-items:center}
+.fine{max-width:760px;margin:6px auto 0;text-align:center;font-size:13px;color:var(--soft)}
+</style>
+    <div class="dock">
+      <form class="composer" id="form">
+        <div class="cue" id="cue">Ask me anything you're learning about!</div>
+        <label for="q" class="hidden">Message Spark</label>
+        <textarea id="q" rows="1" placeholder="Type your question…"></textarea>
+        <div class="ctl">
+          <button type="button" class="pill" id="detective" aria-pressed="false" title="Spark hides one mistake for you to catch"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Detective mode</button>
+          <button type="submit" class="send" id="send" aria-label="Send" disabled><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </form>
+      <p class="fine" id="fine">Spark can make mistakes. Check important things with a teacher or a book.</p>
+    </div>
+
+<style>
+.teach{position:absolute;inset:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;overflow-y:auto;padding:20px max(4vw,16px) 48px;z-index:5}
+.teach .in{max-width:980px;margin:auto}
+.teach h2{font-size:clamp(28px,4vw,38px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:30px;font-weight:600;color:var(--straw);line-height:1.15}
+.stat span{font-size:14px;color:var(--soft)}
+.log{display:grid;gap:8px}
+.ent{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);font-size:15px}
+.ent .k{font-size:13px;color:var(--soft);white-space:pre-line}
+.ent.flag{border-left:6px solid var(--straw)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.why div{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.why h3{font-size:17px;margin-bottom:4px}.why p{margin:0;font-size:14.5px;color:var(--soft)}
+</style>
+    <section class="teach hidden" id="teach" aria-label="Teacher view">
+      <div class="in">
+        <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><h2>Teacher view</h2><button type="button" id="closeTeach">Back to chat</button></div>
+        <p class="small">Prototype: activity is saved in this browser only. A classroom version would sync to the teacher's account, and students would be told that it is shared.</p>
+        <div class="stats" id="stats"></div>
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="font-size:20px">Activity</h3><button type="button" id="clearLog">Clear</button></div>
+        <div class="log" id="log"></div>
+        <h3 style="font-size:20px;margin-top:28px">How the design follows the research</h3>
+        <div class="why">
+          <div><h3>Think-first wall</h3><p>Before Spark helps, it asks for the child's own guess. Children build knowledge actively instead of receiving it (Piaget, via Lee 2016).</p></div>
+          <div><h3>Hint ladder, never answers</h3><p>Help unlocks one step at a time: a nudge, then a bigger hint, then a worked example of a <em>similar</em> problem.</p></div>
+          <div><h3>Trust tags + detective mode</h3><p>Each reply shows how sure Spark is and how to check it. Planted mistakes give practice catching AI errors, a response to the overtrust Solyst et al. (2024) found.</p></div>
+          <div><h3>Quiz checkpoints</h3><p>Quick quizzes come from the conversation, putting a wall between reading an answer and copying it.</p></div>
+          <div><h3>Integrity flags</h3><p>"Do it for me" requests are turned into building the work together and flagged here. Teachers see how the tool is used without having to ban it.</p></div>
+          <div><h3>Stage-aware replies + reflection</h3><p>Replies match Piaget's concrete or formal operational stage. Each chat ends with the child explaining what they figured out in their own words.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let sample=null,tts=null;
+const DEMOTXT='Demo version: Spark uses sample replies. Try a starter question to see the full flow!';
+if(!window.claude)setTimeout(()=>{$('fine').textContent=DEMOTXT},0);
+window.claude?.use("sample").then(s=>{sample=s;if(!s)$('fine').textContent=DEMOTXT}).catch(()=>{});
+window.claude?.use("tts").then(t=>{tts=t;render()}).catch(()=>{});
+
+const STARTERS={concrete:[["Science","Why does the moon change shape?"],["Nature","How do plants drink water?"],["Math","Why is 7 × 8 equal to 56?"]],formal:[["History","Why did the Roman Empire fall?"],["Science","How does photosynthesis make energy?"],["Writing","How do I start an essay about my favorite book?"]]};
+const WORK=/\b(write|do|solve|finish|answer)\b.{0,30}\b(my|this|the|all)\b.{0,30}\b(essay|homework|paper|assignment|worksheet|answers?|questions|project|report)\b/i;
+const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
+const stage=()=>$('stage').value;
+
+// ---- storage ----
+let DB={chats:[],log:[],cur:null};
+try{const d=JSON.parse(localStorage.getItem('spark-v2')||'null');if(d&&Array.isArray(d.chats))DB=d}catch(e){}
+const save=()=>{try{localStorage.setItem('spark-v2',JSON.stringify({chats:DB.chats.slice(-30),log:DB.log.slice(-500),cur:DB.cur}))}catch(e){}};
+const cur=()=>DB.chats.find(c=>c.id===DB.cur);
+function newChat(){const c={id:Date.now().toString(36),title:'New chat',msgs:[],phase:'ask',tries:0,hint:0,turns:0,me:0,sp:0,slip:'',quizAt:4};DB.chats.push(c);DB.cur=c.id;save();return c}
+function logIt(kind,text,flags=[]){DB.log.push({t:new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),kind,text,flags});save()}
+if(!cur())newChat();
+let busy=false;
+
+// ---- rendering ----
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+function sparkMsg(m){
+  const r=el('div','row sp');const img=el('img');img.src='apple.png';img.alt='';r.appendChild(img);
+  const b=el('div','body');b.appendChild(el('span','',m.t));if(m.ask)b.appendChild(el('span','ask',m.ask));
+  if(m.conf){const tg=el('div','tags');const c=m.conf.toLowerCase();tg.appendChild(el('span','tag '+(c.startsWith('sure')?'t-sure':c.startsWith('not')?'t-not':'t-fairly'),'Spark is '+c));if(m.check)tg.appendChild(el('span','chk','Check it: '+m.check));b.appendChild(tg)}
+  r.appendChild(b);return r}
+function render(){
+  const c=cur(),col=$('col');col.innerHTML='';$('title').textContent=c.title;
+  if(!c.msgs.length){
+    const h=el('div','hello');h.innerHTML='<svg class="deco" style="width:40px;height:40px;left:6%;top:12%;color:#f2b7c6;transform:rotate(-14deg)"><use href="#star"/></svg><svg class="deco" style="width:36px;height:36px;right:8%;top:8%;color:#FFCB5D"><use href="#btn"/></svg><svg class="deco" style="width:34px;height:34px;right:14%;top:44%"><use href="#berry"/></svg><svg class="deco" style="width:26px;height:26px;left:12%;top:52%;color:#FECBCB"><use href="#flower"/></svg>';
+    const img=el('img');img.src='apple.png';img.alt='Spark the apple';h.appendChild(img);
+    h.appendChild(el('h2','','Hi! I\'m Spark.'));
+    h.appendChild(el('p','','Ask me about anything you\'re learning. I\'ll ask what you think first, then we\'ll figure it out together, one step at a time.'));
+    const cards=el('div','cards');STARTERS[stage()].forEach(([k,q])=>{const b=el('button','note');b.type='button';b.appendChild(el('small','',k));b.appendChild(document.createTextNode(q));b.onclick=()=>{$('q').value=q;send()};cards.appendChild(b)});
+    h.appendChild(cards);col.appendChild(h);
+  }
+  c.msgs.forEach(m=>{if(m.r==='kid')col.appendChild(el('div','kid',m.t));else if(m.r==='spark')col.appendChild(sparkMsg(m));else col.appendChild(el('div','sysn',m.t))});
+  const last=[...c.msgs].reverse().find(m=>m.r==='spark');
+  if(last&&c.phase==='open'&&!busy){
+    const a=el('div','acts');
+    const add=(label,fn,dis,hl)=>{const b=el('button',hl?'hl':'',label);b.type='button';b.disabled=!!dis;b.onclick=fn;a.appendChild(b)};
+    add('Tiny nudge',()=>hint(1),c.hint>=1);
+    add('Bigger hint',()=>hint(2),c.hint<1||c.hint>=2);
+    add('Show a similar example',()=>hint(3),c.hint<2||c.hint>=3);
+    add('Quiz me',quiz,c.turns<2,c.turns>=c.quizAt);
+    if(tts)add('Read aloud',()=>tts.speak((last.t+' '+(last.ask||'')).slice(0,2000)).catch(()=>{}));
+    col.appendChild(a);
+  }
+  if(c.slip&&!busy)col.appendChild(slipCard());
+  if(busy){const r=el('div','row sp');const img=el('img');img.src='apple.png';img.alt='';r.appendChild(img);const b=el('div','body dots');b.innerHTML='<span></span><span></span><span></span>';b.setAttribute('aria-label','Spark is thinking');r.appendChild(b);col.appendChild(r)}
+  renderSide();setCue();$('feed').scrollTop=c.msgs.length?$('feed').scrollHeight:0}
+function renderSide(){
+  const box=$('chats');box.innerHTML='';const list=DB.chats.filter(c=>c.msgs.length).slice().reverse();
+  if(!list.length)box.appendChild(el('div','empty','Your chats will show up here.'));
+  list.forEach(c=>{const b=el('button','',c.title);b.type='button';b.setAttribute('aria-current',c.id===DB.cur);b.onclick=()=>{DB.cur=c.id;save();closeSide();render()};box.appendChild(b)});
+  const c=cur(),tot=c.me+c.sp,p=tot?Math.round(c.me/tot*100):0;
+  $('pct').textContent=tot?p+'% mine':'–';$('fill').style.width=p+'%';
+  $('basketNote').textContent=tot?`Your thinking: ${c.me} · Spark's help: ${c.sp}`:'Red is your thinking. Green is help from Spark.'}
+function setCue(){const c=cur();
+  const map={ask:['Ask me anything you\'re learning about!','Type your question…'],guess:['Your turn first: what do you think?','My guess is… (any idea is great!)'],open:['Try your own answer, or ask a hint below.','Type your answer or next question…']};
+  const [cue,ph]=map[c.phase];$('cue').textContent=busy?'Spark is thinking…':cue;$('q').placeholder=ph;validate()}
+function validate(){$('send').disabled=busy||!$('q').value.trim()}
+
+// ---- conversation flow ----
+function push(m,me=0,sp=0){const c=cur();c.msgs.push(m);c.me+=me;c.sp+=sp;save()}
+function transcript(){return cur().msgs.filter(m=>m.r!=='sys').map(m=>(m.r==='kid'?'Child: ':'Spark: ')+m.t+(m.ask?' '+m.ask:'')).join('\n')}
+function send(){
+  const t=$('q').value.trim();if(!t||busy)return;$('q').value='';autosize();const c=cur();
+  if(c.phase==='ask'){
+    c.title=t.length>42?t.slice(0,40)+'…':t;push({r:'kid',t},1);c.turns++;
+    const cheat=WORK.test(t);c.integrity=cheat;logIt('Student','Asked: '+t,cheat?['Asked Spark to do the work']:[]);
+    push({r:'spark',t:cheat?'I can\'t do it for you, but I\'d love to help you build it yourself! That way it\'s really yours.':'Ooh, great question!',ask:cheat?'What ideas do you have so far? Even a messy start is perfect.':'Before I help: what do you think? A guess is great, even a wild one!'});
+    c.phase='guess';c.tries=0;render();return}
+  if(c.phase==='guess'){
+    push({r:'kid',t},2);c.turns++;
+    if(words(t)<3&&c.tries<1){c.tries++;push({r:'spark',t:'That\'s okay! Thinking is the fun part.',ask:'Try finishing this sentence: "Maybe it\'s because…"'});render();return}
+    logIt('Student','First idea: '+t,['Thought first']);c.phase='open';ai('');return}
+  push({r:'kid',t},1);c.turns++;logIt('Student',t,WORK.test(t)?['Asked Spark to do the work']:[]);ai('')}
+const HINT={1:'The child asked for a TINY NUDGE: point to where to look, in one or two sentences. Do not explain yet.',2:'The child asked for a BIGGER HINT: explain the key idea they are missing, but leave the last step for them.',3:'The child asked for a SIMILAR EXAMPLE: work through a DIFFERENT but similar problem step by step, then ask them to try theirs the same way.'};
+function hint(n){const c=cur();c.hint=n;const t=['','Can I have a tiny nudge?','Can I have a bigger hint?','Can you show me a similar example?'][n];push({r:'kid',t},0,n);logIt('Student',t,['Hint step '+n]);ai(HINT[n])}
+
+function prompt(mode,det){
+  const age=stage()==='concrete'?'7 to 11 (Piaget concrete operational stage: short sentences, simple words, everyday things they can picture; at most 60 words)':'12 or older (Piaget formal operational stage: what-if questions, abstract ideas and reasoning are welcome; at most 90 words)';
+  return `You are Spark, a warm, playful learning buddy (an apple with stars inside) for a child aged ${age}.
+Constructivist rules:
+- Never give the final answer, and never write the child's essay, homework or code. Help them build it themselves.
+- Build on what the child already said. Praise specific good thinking, and gently question misunderstandings.
+- End with ONE question that moves their thinking forward.
+- If the child asks you to do their work, set "integrity" to true and kindly turn it into building it together.
+- Keep it safe and age-appropriate. For personal, unsafe or upsetting topics, kindly suggest talking to a trusted adult.
+- Be honest about uncertainty. No emoji.
+${mode}
+${det?'DETECTIVE MODE: put exactly ONE small, clearly checkable factual mistake in "reply" (age-appropriate, never about safety). Describe the mistake and the correct fact in "slip". Do not hint where it is.':''}
+Return ONLY JSON: {"reply":"...","ask":"one question for the child","confidence":"sure|fairly sure|not sure","check":"one short way the child could check this (a book, a teacher, an experiment, a trusted website)","integrity":false,"slip":""}
+
+Conversation so far:
+${transcript()}
+
+Write Spark's next turn.`}
+async function ai(mode){
+  const c=cur(),det=$('detective').getAttribute('aria-pressed')==='true';busy=true;render();let r;
+  try{if(!sample)throw{code:'offline'};r=await sample.json(prompt(mode,det),{modelTier:'default'})}
+  catch(e){r=demo(mode,det);if(e&&e.code==='rate_limited')push({r:'sys',t:'Spark needs a short rest. Try again in a minute.'})}
+  busy=false;r=r||{};
+  const m={r:'spark',t:String(r.reply||'Hmm, let\'s think about that together.'),ask:String(r.ask||''),conf:String(r.confidence||'fairly sure'),check:String(r.check||'')};
+  push(m,0,1);const flags=[];if(r.integrity)flags.push('Asked Spark to do the work');
+  if(r.note)push({r:'sys',t:r.note});
+  if(det&&r.slip){c.slip=String(r.slip);$('detective').setAttribute('aria-pressed','false');flags.push('Planted mistake')}
+  logIt('Spark',m.t+' '+m.ask,flags);
+  if(c.turns>=c.quizAt)push({r:'sys',t:'You\'ve been thinking hard! Tap "Quiz me" to see what stuck.'});
+  render()}
+// ---- demo mode: sample replies when no AI is connected (e.g. on GitHub Pages) ----
+const T=(reply,ask,conf,check)=>({reply,ask,confidence:conf||'sure',check:check||'Ask your teacher, or look it up in a library book.'});
+const DEMO={
+ photo:{re:/photosynth|plants? (make|get).*(energy|food)/i,check:'Compare with the photosynthesis diagram in your science book.',
+  guess:T("Nice thinking! You're right that sunlight is a big part of it. The soil idea is interesting, too. Roots take in water and minerals, but that's not where the plant's energy comes from.","If the energy isn't from the soil, what else might a plant take in from the air?"),
+  h:[T("Here's a nudge: think about what you breathe out. Plants pull that gas in through tiny holes in their leaves.","What gas is it, and how might a plant use it?"),
+     T("Plants use sunlight's energy to join carbon dioxide from the air with water from their roots. That makes a sugar the plant uses as food, and it lets out oxygen.","So where is the sun's energy stored once the plant has made its food?"),
+     T("Here's a similar one: how does a solar-powered calculator work? Step 1: a panel catches sunlight. Step 2: it turns light into energy the calculator can use. Step 3: the calculator runs.","Can you explain photosynthesis with the same three steps?")],
+  slip:["Plants take in oxygen from the air and use sunlight to turn it into sugar, then they breathe out carbon dioxide.","Spark mixed up the gases. Plants take in carbon dioxide and give off oxygen.",['carbon','oxygen','backward','switch','mix']],
+  quiz:[{q:"Where does the energy for photosynthesis come from?",options:["The soil","Sunlight","Rain"],answer:1,why:"Sunlight powers it. Soil gives water and minerals."},{q:"Which gas do plants take in to make food?",options:["Oxygen","Carbon dioxide","Helium"],answer:1,why:"They take in carbon dioxide and give off oxygen."}]},
+ moon:{re:/moon/i,check:'Try it with a lamp and a ball in a dark room!',
+  guess:T("Great start! Lots of people guess it's Earth's shadow, and that's smart, because shadows do change how things look. But Earth's shadow only covers the moon during an eclipse.","If it's not a shadow, what could change how much of the moon's sunny side we see?"),
+  h:[T("Here's a nudge: the moon doesn't make its own light. It reflects sunlight.","What happens to the bright part we can see as the moon moves around Earth?"),
+     T("Half of the moon is always lit by the sun. As the moon travels around Earth, we see different amounts of that lit half.","When do you think we'd see the whole lit half?"),
+     T("Here's a similar one: shine a flashlight on a ball and walk around it. From some spots you see all the bright side, and from others just a sliver.","How is that like the moon going around Earth?")],
+  slip:["The moon goes all the way around Earth about once a week, so its shape changes quickly.","It takes about a month (29.5 days), not a week, for the moon to go around Earth.",['month','29','30','four week','4 week']],
+  quiz:[{q:"Why does the moon seem to change shape?",options:["Clouds cover parts of it","We see different amounts of its sunlit side","It shrinks and grows"],answer:1,why:"Half is always lit; we see more or less of that half."},{q:"Where does moonlight come from?",options:["The moon makes it","Sunlight bouncing off the moon","Street lights"],answer:1,why:"The moon reflects the sun's light."}]},
+ water:{re:/plants?.*(drink|water)|water.*plants?/i,check:'Put celery in colored water overnight and see what happens!',
+  guess:T("Good idea! Roots are a big part of it.","Once water is in the roots, how do you think it gets all the way up to the leaves?"),
+  h:[T("Here's a nudge: think about a drinking straw.","What part of a plant could work like a straw?"),
+     T("Plants have tiny tubes inside their stems. When water leaves through the leaves, it pulls more water up the tubes behind it.","What do you think happens to a plant on a really hot day?"),
+     T("Here's a similar one: when you sip juice through a straw, the juice moves up because you pull from the top.","What's doing the pulling in a plant?")],
+  slip:["Plants drink most of their water through their leaves, then send it down to the roots.","Plants take in water mainly through their roots, and it moves up to the leaves.",['root','up','bottom']],
+  quiz:[{q:"Which part of a plant takes in most of its water?",options:["Leaves","Roots","Flowers"],answer:1,why:"Roots soak up water from the soil."},{q:"How does water get up to the leaves?",options:["Through tiny tubes in the stem","It jumps","Through the petals"],answer:0,why:"Tubes in the stem carry it up."}]},
+ mult:{re:/\d\s*[x×*]\s*\d|times|multipl/i,check:'Count it out with 8 groups of 7 beans or blocks.',
+  guess:T("I like that you tried! Let's check it together.","Do you know what 7 × 7 is? How could that help you find 7 × 8?"),
+  h:[T("Here's a nudge: 7 × 8 means 8 groups of 7.","Could you split 8 into two smaller groups that are easier?"),
+     T("Try 5 groups of 7 plus 3 groups of 7. 5 × 7 is 35.","What is 3 × 7, and what do you get when you add them?"),
+     T("Here's a similar one: 6 × 8 = (5 × 8) + (1 × 8) = 40 + 8 = 48.","Can you do 7 × 8 the same way?")],
+  slip:["Let's start with 5 groups of 7. 5 × 7 is 30, so we just need 3 more groups.","5 × 7 is 35, not 30.",['35']],
+  quiz:[{q:"What is 7 × 8?",options:["54","56","64"],answer:1,why:"35 + 21 = 56."},{q:"Which is the same as 7 × 8?",options:["8 × 7","7 + 8","78"],answer:0,why:"Order doesn't change a multiplication answer."}]},
+ rome:{re:/rom(e|an)/i,check:'Look at a map of the empire at its biggest in your history book.',
+  guess:T("Interesting idea! Historians argue about this a lot, so there isn't just one answer.","What problems do you think a really huge empire might run into?","fairly sure"),
+  h:[T("Here's a nudge: think about how big the empire was, and how hard it would be to protect every border.","What would that cost?","fairly sure"),
+     T("Historians usually point to several causes together: money troubles, an army stretched thin, fights over who ruled, and invasions. The Western Empire fell in 476 CE.","Which cause do you think mattered most, and why?","fairly sure"),
+     T("Here's a similar one: why might a huge school club fall apart? Too many members to organize, not enough money, and leaders arguing.","Which of those match what happened to Rome?","fairly sure")],
+  slip:["The Western Roman Empire finally fell in 1776, after many years of trouble.","It fell in 476 CE, not 1776.",['476','400','fifth']],
+  quiz:[{q:"Which is one reason historians give for Rome's fall?",options:["Too much snow","Money troubles and invasions","It ran out of roads"],answer:1,why:"Several pressures added up together."},{q:"Why isn't there one simple answer?",options:["Historians weigh many causes","Nobody wrote anything down","Rome never fell"],answer:0,why:"Many causes worked together."}]},
+ essay:{re:/essay|write|paragraph|book report/i,check:'Ask your teacher what they expect in an introduction.',
+  guess:T("That's a great place to start! A strong essay begins with your own opinion about the book.","What's one thing about the book you feel strongly about?"),
+  h:[T("Here's a nudge: think about the moment in the book you remember most.","Why did it stick with you?"),
+     T("A good opening has three parts: a hook to grab attention, a sentence about the book, and your main idea, called your thesis.","Can you write your main idea in one sentence?"),
+     T("Here's a similar one for a made-up book. Hook: What would you do if you had one day to save your town? Book: In The Lighthouse Keeper, Mae has to keep the light on through a storm. Thesis: The story shows that courage means acting even when you're scared.","Try the same three parts for your book!")],
+  slip:["Your thesis, your main idea, should go at the very end of your essay.","The thesis usually goes at the end of the introduction, near the start.",['introduction','intro','beginning','start','first paragraph']],
+  quiz:[{q:"What is a thesis?",options:["Your main idea in one sentence","A list of characters","The last page"],answer:0,why:"It tells the reader what you'll argue."},{q:"What does a hook do?",options:["Grabs the reader's attention","Ends the essay","Lists your sources"],answer:0,why:"It makes people want to keep reading."}]},
+ any:{re:/./,check:'Ask your teacher, or look it up in a library book.',
+  guess:T("I like that you started with your own idea! That's how scientists and writers begin, too.","What makes you think that? Can you give one example?","fairly sure"),
+  h:[T("Here's a nudge: look again at the most important word in your question.","What does that word really mean?","fairly sure"),
+     T("Try splitting the big question into two smaller ones. Answer the easier one first, then use it to help with the harder one.","What would the first small question be?","fairly sure"),
+     T("Here's a similar one: why does ice melt in your hand? Step 1: your hand is warmer than the ice. Step 2: heat moves from warm things to cold things. Step 3: the ice warms up until it turns into water.","Can you use the same steps for your question?","fairly sure")],
+  slip:null,
+  quiz:[{q:"What's a good first step when learning something new?",options:["Copy an answer","Write what you already think","Skip it"],answer:1,why:"Starting from your own ideas helps learning stick."}]}};
+const FOLLOW=[["Ooh, that's a smart connection! You're getting closer.","Can you explain it in your own words, like you're teaching a friend?"],["Good thinking! Let's test that idea.","How could you check whether you're right?"],["Yes, you're putting the pieces together!","What would happen if that weren't true?"],["That's a great question to ask yourself.","What do you already know that could help answer it?"]];
+function topic(){const c=cur(),q=(c.msgs.find(m=>m.r==='kid')||{}).t||'';for(const k in DEMO)if(DEMO[k].re.test(q))return DEMO[k];return DEMO.any}
+function demo(mode,det){const c=cur(),t=topic();
+  if(c.integrity){c.integrity=false;c.demoStarted=1;return{...T("I can't do it for you, but I can help you build it! Let's start with your own idea.","What's the one main thing you want your reader to understand?","sure",t.check)}}
+  const n=mode.includes('TINY')?1:mode.includes('BIGGER')?2:mode.includes('SIMILAR')?3:0;
+  let r;if(n)r={...t.h[n-1]};else if(!c.demoStarted){c.demoStarted=1;r={...t.guess}}else{const f=FOLLOW[(c.fi=(c.fi||0)+1)%FOLLOW.length];r=T(f[0],f[1],'fairly sure')}
+  if(!r.check||r.check.startsWith('Ask your teacher'))r.check=t.check;
+  if(det){if(t.slip){r.reply=t.slip[0]+' '+r.reply;r.slip=t.slip[1];c.slipKeys=t.slip[2]}else r.note='In this demo, detective mode works with the starter questions.'}
+  return r}
+
+// ---- detective card ----
+function slipCard(){const c=cur(),d=el('div','card');d.appendChild(el('h3','','Detective challenge: one mistake is hiding in Spark\'s answer'));
+  const ta=el('textarea');ta.rows=2;ta.placeholder='I think the mistake is…';ta.setAttribute('aria-label','Your guess about the mistake');d.appendChild(ta);
+  const bs=el('div','btns');const chk=el('button','','Check my catch');chk.type='button';const give=el('button','','Show me');give.type='button';bs.append(chk,give);d.appendChild(bs);
+  chk.onclick=async()=>{const g=ta.value.trim();if(!g)return;chk.disabled=true;let ok=null;
+    try{if(sample)ok=await sample.json(`A child is hunting for a planted mistake. The real mistake: "${c.slip}". The child says: "${g}". Did they find it or get very close? Return ONLY JSON {"found":true|false,"say":"one short kind sentence; if not found, a small clue without revealing it"}`,{modelTier:'quick'})}catch(e){}
+    if(!ok){const g2=g.toLowerCase();ok=(c.slipKeys||[]).some(k=>g2.includes(k))?{found:true,say:'Great detective work. Always double-check AI!'}:{found:false,say:'Check with a book or your teacher, then tap "Show me".'}}
+    if(ok.found){push({r:'sys',t:'You caught it! '+String(ok.say||'')},3);logIt('Student','Caught the mistake: '+g,['Mistake caught']);c.slip='';save();render()}
+    else{chk.disabled=false;const n=d.querySelector('.small')||d.appendChild(el('p','small'));n.textContent='Not quite. '+String(ok.say||'')}};
+  give.onclick=()=>{push({r:'sys',t:'The hidden mistake: '+c.slip+' Smart AI users always double-check!'});logIt('Student','Asked to see the planted mistake',['Mistake revealed']);c.slip='';save();render()};
+  return d}
+
+// ---- quiz ----
+async function quiz(){const c=cur();c.quizAt=c.turns+4;busy=true;render();let q=null;
+  try{if(sample){const r=await sample.json(`Make 2 multiple-choice questions for a child aged ${stage()==='concrete'?'7 to 11':'12+'} that check understanding of the ideas in this conversation. Test ideas, not memory of wording. Return ONLY JSON {"questions":[{"q":"...","options":["a","b","c"],"answer":0,"why":"one short sentence"}]}\n\n${transcript()}`,{modelTier:'default'});q=r&&r.questions}}catch(e){}
+  if(!Array.isArray(q)||!q.length)q=topic().quiz;
+  busy=false;render();const d=el('div','card');d.appendChild(el('h3','','Quick quiz! No peeking up the chat.'));
+  q.slice(0,3).forEach(it=>{const box=el('div');box.style.marginTop='12px';box.appendChild(el('div','',String(it.q))).style.fontWeight='600';
+    (it.options||[]).forEach((o,i)=>{const b=el('button','opt',String(o));b.type='button';b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;const right=i===+it.answer;b.classList.add(right?'right':'wrong');box.querySelectorAll('.opt')[+it.answer]?.classList.add('right');box.appendChild(el('p','small',(right?'Yes! ':'Good try. ')+String(it.why||'')));
+      c.me+=right?2:0;save();renderSide();logIt('Quiz',String(it.q)+' → '+(right?'correct':'not yet'),[right?'Quiz correct':'Quiz missed'])};box.appendChild(b)});d.appendChild(box)});
+  $('col').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'start'})}
+
+// ---- new chat with reflection ----
+$('newChat').onclick=()=>{const c=cur();closeSide();
+  if(c.turns<2){if(c.msgs.length)newChat();render();return}
+  const d=el('div','card');d.appendChild(el('h3','','Before we start something new: what did you figure out?'));
+  const ta=el('textarea');ta.rows=3;ta.placeholder='Today I learned that…';ta.setAttribute('aria-label','What you figured out');d.appendChild(ta);
+  const bs=el('div','btns');const sv=el('button','','Save to my journal');sv.type='button';const sk=el('button','','Skip');sk.type='button';bs.append(sv,sk);d.appendChild(bs);
+  sv.onclick=()=>{const t=ta.value.trim();if(!t)return ta.focus();push({r:'kid',t:'What I figured out: '+t},3);logIt('Journal',t,['Reflection']);newChat();render()};
+  sk.onclick=()=>{newChat();render()};
+  $('col').appendChild(d);d.scrollIntoView({behavior:'smooth'});ta.focus()};
+
+// ---- teacher view ----
+function renderTeach(){const L=DB.log,has=f=>L.filter(e=>e.flags.includes(f)).length;
+  const qt=L.filter(e=>e.kind==='Quiz').length;
+  const st=[[has('Thought first'),'questions started with the student\'s own idea'],[L.filter(e=>e.flags.some(f=>f.startsWith('Hint'))).length,'hint steps used'],[qt?has('Quiz correct')+'/'+qt:'–','quiz answers right'],[has('Mistake caught'),'planted mistakes caught'],[has('Asked Spark to do the work'),'"do it for me" requests'],[has('Reflection'),'reflections written']];
+  $('stats').innerHTML='';st.forEach(([v,l])=>{const d=el('div','stat');d.append(el('b','',String(v)),el('span','',l));$('stats').appendChild(d)});
+  $('log').innerHTML='';if(!L.length){$('log').appendChild(el('p','small','No activity yet.'));return}
+  L.slice().reverse().forEach(e=>{const d=el('div','ent'+(e.flags.includes('Asked Spark to do the work')?' flag':''));d.appendChild(el('div','k',e.t+'\n'+e.kind));
+    const b=el('div');b.appendChild(el('div','',e.text));if(e.flags.length){const f=el('div','tags');e.flags.forEach(x=>f.appendChild(el('span','tag '+(/work|missed/.test(x)?'t-not':/Hint|Planted|revealed/.test(x)?'t-fairly':'t-sure'),x)));b.appendChild(f)}
+    d.appendChild(b);$('log').appendChild(d)})}
+$('teachBtn').onclick=()=>{closeSide();renderTeach();$('teach').classList.remove('hidden')};
+$('closeTeach').onclick=()=>$('teach').classList.add('hidden');
+$('clearLog').onclick=()=>{DB.log=[];save();renderTeach()};
+
+// ---- wiring ----
+const closeSide=()=>{$('side').classList.remove('open');$('scrim').classList.remove('open')};
+$('menu').onclick=()=>{$('side').classList.add('open');$('scrim').classList.add('open')};$('scrim').onclick=closeSide;
+$('detective').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+function autosize(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'}
+$('q').addEventListener('input',()=>{autosize();validate()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('form').addEventListener('submit',e=>{e.preventDefault();send()});
+try{const s=localStorage.getItem('spark-stage');if(s)$('stage').value=s}catch(e){}
+$('stage').onchange=()=>{try{localStorage.setItem('spark-stage',$('stage').value)}catch(e){}render()};
+render();
+}
+</script>
+</body>
+</html>
